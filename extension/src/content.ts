@@ -1,0 +1,95 @@
+import { preprocess } from "./preprocess";
+
+const IMG_SELECTOR = "#TicketForm_verifyCode-image";
+const INPUT_SELECTOR = "#TicketForm_verifyCode";
+const TAG = "[captcha-solver]";
+
+let solvedSrc: string | null = null; // src of the captcha we already filled
+let pending = false;
+const watched = new WeakSet<HTMLImageElement>();
+
+function readPixels(img: HTMLImageElement): { data: Uint8ClampedArray; w: number; h: number } {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  ctx.fillStyle = "#fff"; // flatten transparency onto white
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  return { data: ctx.getImageData(0, 0, w, h).data, w, h };
+}
+
+function fill(input: HTMLInputElement, value: string): void {
+  // Use the native setter so frameworks (React/Vue) see the change.
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+  setter ? setter.call(input, value) : (input.value = value);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+async function solve(img: HTMLImageElement): Promise<void> {
+  if (pending || !img.complete || img.naturalWidth === 0) return;
+  const src = img.currentSrc || img.src;
+  if (src === solvedSrc) return;
+
+  const input = document.querySelector<HTMLInputElement>(INPUT_SELECTOR);
+  if (!input) {
+    console.warn(TAG, `找到驗證碼圖片，但沒有 ${INPUT_SELECTOR}`);
+    return;
+  }
+
+  pending = true;
+  try {
+    let pixels;
+    try {
+      pixels = readPixels(img);
+    } catch (e) {
+      console.error(TAG, "無法讀取圖片像素（可能是跨網域圖片）", e);
+      solvedSrc = src;
+      return;
+    }
+    const tensor = preprocess(pixels.data, pixels.w, pixels.h);
+    const res = await chrome.runtime.sendMessage({ type: "solve-captcha", tensor: Array.from(tensor) });
+    if (!res?.ok) throw new Error(res?.error ?? "no response");
+    // The captcha may have been refreshed while we were waiting.
+    if ((img.currentSrc || img.src) !== src) return;
+    solvedSrc = src;
+    fill(input, res.text);
+    console.info(TAG, "已填入", res.text);
+  } catch (e) {
+    console.error(TAG, "辨識失敗", e);
+  } finally {
+    pending = false;
+    // If the image changed during inference, solve the new one.
+    if ((img.currentSrc || img.src) !== solvedSrc && img.isConnected) void solve(img);
+  }
+}
+
+let warmedUp = false;
+
+function check(): void {
+  const img = document.querySelector<HTMLImageElement>(IMG_SELECTOR);
+  if (!warmedUp && (img || document.querySelector(INPUT_SELECTOR))) {
+    // Load the model while the captcha image is still downloading.
+    warmedUp = true;
+    chrome.runtime.sendMessage({ type: "warmup" }).catch(() => {});
+  }
+  if (!(img instanceof HTMLImageElement)) return;
+  if (!watched.has(img)) {
+    watched.add(img);
+    // Fires on first load and every time the captcha is refreshed (src changes).
+    img.addEventListener("load", () => void solve(img));
+  }
+  void solve(img);
+}
+
+check();
+// Runs at document_start, so observe `document` (documentElement may not exist yet).
+new MutationObserver(check).observe(document, {
+  childList: true,
+  subtree: true,
+  attributes: true,
+  attributeFilter: ["src", "id"],
+});
