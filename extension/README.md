@@ -34,7 +34,7 @@ Xcode 專案在 `safari/TixExtension`，它直接參照 `extension/dist-safari` 
 ### 裝到 iPhone
 
 1. Xcode → Settings → Components：安裝對應 iPhone 版本的 iOS platform。
-2. 開啟 `safari/TixExtension/TixExtension.xcodeproj`，在 Signing & Capabilities 裡，App 和 Extension 兩個 target 都選你的 Team。免費 Apple ID 也可以，但每 7 天要重新安裝一次。如果 bundle id 衝突，請改掉 `local.tixextension`。
+2. 開啟 `safari/TixExtension/TixExtension.xcodeproj`，在 Signing & Capabilities 裡，App 和 Extension 兩個 target 都選你的 Team。免費 Apple ID 也可以，但每 7 天要重新安裝一次。如果 bundle id 衝突，請改掉 `thisiselijah.tixextension`（App Group 也要一起改）。
 3. iPhone 開啟「設定 → 隱私權與安全性 → 開發者模式」。
 4. Scheme 選 `TixExtension (iOS)`，目標選你的 iPhone，按下 Run。
 5. iPhone：「設定 → App → Safari → 延伸功能 → TixExtension」，開啟後把 tixcraft.com 設為「允許」。
@@ -42,3 +42,15 @@ Xcode 專案在 `safari/TixExtension`，它直接參照 `extension/dist-safari` 
 ### 在 Mac 上測試
 
 Scheme 選 `TixExtension (macOS)` 並執行 → Safari 設定 → 延伸功能 → 勾選 TixExtension。未簽署的版本需要先在「設定 → 開發者」裡開啟「允許未簽署的延伸功能」。
+
+## 打包
+
+```sh
+npm run zip                 # Chrome：extension/tix_extension-chrome.zip（manifest.json 在 zip 根目錄，可直接上傳 Chrome Web Store）
+npm run build:safari && ../safari/build-ipa.sh
+                            # iOS：safari/build/TixExtension-unsigned.ipa
+```
+
+IPA 沒有簽章，無法直接安裝到 iPhone。用 AltStore、Sideloadly 這類工具安裝時，會用你的 Apple ID 重新簽章。
+
+GitHub Actions（`.github/workflows/build.yml`）在每次 push 到 `main` 和每個 PR 時都會產生這兩個檔案，可以在該次執行的 Artifacts 下載。push `v*` tag（例如 `git tag v0.1.0 && git push origin v0.1.0`）時，還會建立 GitHub Release 並附上這兩個檔案。

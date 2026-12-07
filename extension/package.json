@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "build:safari": "node build.mjs --safari",
+    "zip": "npm run build && rm -f tix_extension-chrome.zip && cd dist && zip -qrX ../tix_extension-chrome.zip .",
     "watch": "node build.mjs --watch",
     "watch:safari": "node build.mjs --safari --watch",
     "typecheck": "tsc"
