@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <title>tix_extension 設定</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+      section { border: 1px solid #ddd; border-radius: 8px; padding: 20px 24px; width: 280px; background: #fafafa; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06); }
+      h1 { font-size: 18px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid #e5e5e5; }
+      label { display: block; margin-bottom: 4px; font-weight: 600; }
+      select {
+        width: 100%;
+        padding: 6px 32px 6px 10px;
+        font: inherit;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+        appearance: none;
+        cursor: pointer;
+      }
+      select:focus { outline: 2px solid #8ab4f8; outline-offset: 1px; }
+      .hint { color: #666; font-size: 12px; margin: 6px 0 16px; }
+      .actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+      #status { color: #2a7; }
+    </style>
+  </head>
+  <body>
+    <section aria-labelledby="title">
+      <h1 id="title">Settings</h1>
+      <form id="form">
+        <label for="ticketNumber">票數</label>
+        <select id="ticketNumber"></select>
+        <p class="hint">設 0 則不自動選擇</p>
+        <div class="actions"><span id="status"></span><button type="submit">儲存</button></div>
+      </form>
+    </section>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

@@ -19,6 +19,7 @@ const builds = [
   { ...common, entryPoints: ["src/content.ts"], format: "iife" },
   { ...common, entryPoints: ["src/background.ts"], format: "esm" },
   { ...common, entryPoints: ["src/offscreen.ts"], format: "esm" },
+  { ...common, entryPoints: ["src/options.ts"], format: "esm" },
 ];
 if (watch) {
   for (const b of builds) await (await esbuild.context(b)).watch();

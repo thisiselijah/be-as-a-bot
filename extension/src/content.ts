@@ -1,3 +1,4 @@
+import { type Config, loadConfig } from "./config";
 import { preprocess } from "./preprocess";
 
 const IMG_SELECTOR = "#TicketForm_verifyCode-image";
@@ -16,6 +17,33 @@ function checkAgree(): void {
   if (!box.checked && !box.disabled) {
     box.click();
     console.info(TAG, "已勾選", AGREE_SELECTOR);
+  }
+}
+
+let config: Config | null = null;
+const priced = new WeakSet<HTMLSelectElement>();
+
+/**
+ * Pick the configured ticket count in the first usable #TicketForm_ticketPrice_*
+ * select. If that exact count isn't offered, take the largest one below it.
+ */
+function checkTicketPrice(): void {
+  const n = config?.ticketNumber ?? 0;
+  if (n <= 0) return;
+  const selects = document.querySelectorAll<HTMLSelectElement>('select[id^="TicketForm_ticketPrice_"]');
+  for (const sel of selects) {
+    if (sel.disabled) continue;
+    if (priced.has(sel)) return; // already handled one; never fill a second ticket type
+    const values = Array.from(sel.options, (o) => o.value)
+      .filter((v) => /^\d+$/.test(v) && Number(v) > 0 && Number(v) <= n)
+      .sort((a, b) => Number(b) - Number(a));
+    if (values.length === 0) continue; // sold out / no option for this type, try the next
+    priced.add(sel);
+    sel.value = values[0];
+    sel.dispatchEvent(new Event("input", { bubbles: true }));
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    console.info(TAG, `已選擇 ${values[0]} 張`, `#${sel.id}`);
+    return;
   }
 }
 
@@ -86,6 +114,7 @@ let warmedUp = false;
 
 function check(): void {
   checkAgree();
+  checkTicketPrice();
   const img = document.querySelector<HTMLImageElement>(IMG_SELECTOR);
   if (!warmedUp && (img || document.querySelector(INPUT_SELECTOR))) {
     // Load the model while the captcha image is still downloading.
@@ -100,6 +129,12 @@ function check(): void {
   }
   void solve(img);
 }
+
+loadConfig().then((c) => {
+  config = c;
+  check();
+});
+chrome.storage.onChanged.addListener(() => loadConfig().then((c) => (config = c)));
 
 check();
 // Runs at document_start, so observe `document` (documentElement may not exist yet).
