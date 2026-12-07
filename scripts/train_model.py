@@ -383,8 +383,8 @@ def export(model, out_dir, meta):
         input_names=["input"],
         output_names=["output"],
         dynamic_axes={"input": {0: "batch_size"}, "output": {0: "batch_size"}},
-        # TorchScript exporter: dynamic batch verified for both models (tests and
-        # the ORT check below); the dynamo exporter baked batch = 1 into reshapes.
+        # TorchScript exporter: dynamic batch works for both models; the dynamo
+        # exporter baked batch = 1 into reshapes.
         dynamo=False,
         # One self-contained file: newer torch otherwise writes the weights to a
         # separate captcha_model.onnx.data, which the extension build doesn't copy.

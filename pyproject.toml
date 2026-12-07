@@ -18,11 +18,5 @@ dependencies = [
     "tqdm",
 ]
 
-[dependency-groups]
-dev = ["pytest"]
-
 [tool.uv]
 package = false  # scripts only, nothing to build or install
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

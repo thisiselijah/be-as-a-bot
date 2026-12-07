@@ -250,17 +250,3 @@ def load_imagenet_weights(model: ResNet18CRNN) -> None:
     missing, unexpected = model.load_state_dict(state, strict=False)
     if unexpected or any(k.startswith(keep) for k in missing):
         raise RuntimeError(f"ImageNet weights don't fit: missing={missing}, unexpected={unexpected}")
-
-
-def ctc_greedy_decode(logits, idx_to_char):
-    """(B, T, C) logits -> strings: best class per step, merge repeats, drop blank (0)."""
-    best = torch.argmax(logits, dim=-1).tolist()
-    decoded = []
-    for seq in best:
-        chars, prev = [], 0
-        for idx in seq:
-            if idx != prev and idx != 0:
-                chars.append(idx_to_char.get(idx, ""))
-            prev = idx
-        decoded.append("".join(chars))
-    return decoded

@@ -9,8 +9,7 @@
 Python 環境由 [uv](https://docs.astral.sh/uv/) 管理（Python 3.12，套件版本鎖定在 `uv.lock`）：
 
 ```sh
-uv sync            # 建立 .venv 並安裝依賴（含 pytest）
-uv run pytest -q   # 執行測試
+uv sync   # 建立 .venv 並安裝依賴
 ```
 
 訓練資料放在 `data/labeled/`，檔名格式是 `<答案>_<任意字串>.png`，例如 `aapo_517d8c90.png`。這個資料夾不會進 git。
