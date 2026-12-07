@@ -18,6 +18,7 @@ Chrome 版在擴充功能的「選項」頁設定，Safari 版在 TixExtension A
 | 設定 | 作用 |
 |---|---|
 | 票數 | 在 `#TicketForm_ticketPrice_*` 自動選擇的張數；設 0 則不選 |
+| 圖片驗證碼（僅 Safari） | 「自動填入」：辨識完直接填進 `#TicketForm_verifyCode`。「複製到剪貼簿」：不填入，只把答案寫進剪貼簿，頁面上不顯示任何東西；點輸入框後自己貼上 |
 | 驗證碼 | 購票前的驗證頁出現 `#form-ticket-verify` 的輸入框時自動填入（例如序號、信用卡前幾碼）。只填空白的輸入框，不會自動送出；留空則不填 |
 
 ### 填入方式
@@ -28,6 +29,10 @@ Chrome 版在擴充功能的「選項」頁設定，Safari 版在 TixExtension A
   - 如果關掉這個提示列，之後到瀏覽器重開前，都會改用一般腳本事件（`isTrusted: false`）填入。
   - 安裝時會要求 `debugger` 權限。
 - **Safari**：沒有對應的 API，用一般腳本事件填入（`src/input-synthetic.ts`）。
+  - 圖片驗證碼可改成「複製到剪貼簿」（`src/copy.ts`），由你自己貼上，網頁收到的是真實的貼上事件（`isTrusted: true`）。
+  - 網頁在沒有使用者操作時不能寫入剪貼簿，所以由 `SafariWebExtensionHandler.swift` 用 `UIPasteboard` 寫入，跟一般複製一樣。
+  - 點驗證碼欄位時，網頁會再複製一次。iOS 27 鍵盤建議列的「貼上」只認前景 App（Safari）複製的內容，擴充功能在背景寫入的不算。
+  - 寫入失敗時只在 console 留下警告。
 
 ## Safari（iOS / macOS）
 

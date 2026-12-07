@@ -24,12 +24,19 @@
                 </div>
                 <div class="segmented" id="ticketNumber" role="radiogroup" aria-labelledby="ticket-label"></div>
                 <div class="field">
+                    <span id="captcha-label">圖片驗證碼</span>
+                    <div class="segmented" id="captchaMode" role="radiogroup" aria-labelledby="captcha-label">
+                        <button type="button" role="radio" value="fill">自動填入</button>
+                        <button type="button" role="radio" value="copy">複製到剪貼簿</button>
+                    </div>
+                </div>
+                <div class="field">
                     <label for="verifyCode">驗證碼</label>
                     <input id="verifyCode" type="text" placeholder="留空則不填" maxlength="64"
                            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
                 </div>
             </div>
-            <p class="footnote">票數選 0 則不自動選擇。驗證碼會在購票前的驗證頁（例如序號、信用卡前幾碼）出現輸入框時自動填入。變更會在 Safari 重新整理頁面後生效。</p>
+            <p class="footnote">票數選 0 則不自動選擇。圖片驗證碼選「複製到剪貼簿」時不會自動填入，辨識完答案會在剪貼簿裡，點輸入框貼上即可，網頁收到的是真實的貼上操作。驗證碼會在購票前的驗證頁（例如序號、信用卡前幾碼）出現輸入框時自動填入。變更會在 Safari 重新整理頁面後生效。</p>
             <p class="footnote error" id="settings-error" hidden>無法存取 App Group，設定無法傳給延伸功能。請確認 Xcode 中 App 與 Extension 都已加入 App Group。</p>
         </section>
 

@@ -3,9 +3,15 @@ export interface Config {
   ticketNumber: number;
   /** Filled into the verify page's input (#form-ticket-verify); "" = leave it alone. */
   verifyCode: string;
+  /**
+   * What to do with the recognized captcha: "fill" types it into the field; "copy"
+   * puts it on the clipboard for the user to paste (a trusted paste event). Only
+   * the Safari app offers "copy"; Chrome fills with trusted key events anyway.
+   */
+  captchaMode: "fill" | "copy";
 }
 
-export const DEFAULT_CONFIG: Config = { ticketNumber: 1, verifyCode: "" };
+export const DEFAULT_CONFIG: Config = { ticketNumber: 1, verifyCode: "", captchaMode: "fill" };
 
 export async function loadConfig(): Promise<Config> {
   const stored = await chrome.storage.sync.get({ ...DEFAULT_CONFIG });

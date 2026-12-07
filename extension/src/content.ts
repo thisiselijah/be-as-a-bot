@@ -1,4 +1,5 @@
-import { type Config, loadConfig } from "./config";
+import { type Config, DEFAULT_CONFIG, loadConfig } from "./config";
+import { copyCaptcha } from "./copy";
 import { check as checkBox, fillText, selectValue } from "./input";
 import { preprocess } from "./preprocess";
 
@@ -102,8 +103,14 @@ async function solve(img: HTMLImageElement): Promise<void> {
     // The captcha may have been refreshed while we were waiting.
     if ((img.currentSrc || img.src) !== src) return;
     solvedSrc = src;
-    const how = await fillText(input, res.text);
-    console.info(TAG, "已填入", res.text, how);
+    // The answer is ready before the settings only if the app is slow to reply.
+    const { captchaMode } = config ?? (await configReady);
+    if (captchaMode === "copy") {
+      if (await copyCaptcha(res.text, input)) console.info(TAG, "已複製", res.text);
+    } else {
+      const how = await fillText(input, res.text);
+      console.info(TAG, "已填入", res.text, how);
+    }
   } catch (e) {
     console.error(TAG, "辨識失敗", e);
   } finally {
@@ -134,10 +141,13 @@ function check(): void {
   void solve(img);
 }
 
-loadConfig().then((c) => {
-  config = c;
-  check();
-});
+const configReady: Promise<Config> = loadConfig()
+  .catch(() => ({ ...DEFAULT_CONFIG }))
+  .then((c) => {
+    config = c;
+    check();
+    return c;
+  });
 chrome.storage.onChanged.addListener(() => loadConfig().then((c) => (config = c)));
 
 check();

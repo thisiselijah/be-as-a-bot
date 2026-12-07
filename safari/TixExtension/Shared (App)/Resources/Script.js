@@ -20,6 +20,7 @@ function openSettingsFailed() {
 
 const group = document.getElementById("ticketNumber");
 const verifyCode = document.getElementById("verifyCode");
+const captchaMode = document.getElementById("captchaMode");
 const status = document.getElementById("status");
 let statusTimer;
 
@@ -27,8 +28,19 @@ function select(n) {
     for (const b of group.children) b.setAttribute("aria-checked", String(Number(b.value) === n));
 }
 
+function selectMode(mode) {
+    for (const b of captchaMode.children) b.setAttribute("aria-checked", String(b.value === mode));
+}
+
+for (const b of captchaMode.children) {
+    b.addEventListener("click", () => {
+        selectMode(b.value); // optimistic; settingsSaved() confirms
+        webkit.messageHandlers.controller.postMessage({ type: "save-settings", captchaMode: b.value });
+    });
+}
+
 // Called by ViewController with the stored values.
-function loadSettings(ticketNumber, max, groupAvailable, code = "") {
+function loadSettings(ticketNumber, max, groupAvailable, code = "", mode = "fill") {
     group.replaceChildren();
     for (let i = 0; i <= max; i++) {
         const b = document.createElement("button");
@@ -44,6 +56,7 @@ function loadSettings(ticketNumber, max, groupAvailable, code = "") {
     }
     select(ticketNumber);
     verifyCode.value = code;
+    selectMode(mode);
     document.getElementById("settings-error").hidden = groupAvailable;
 }
 
@@ -57,8 +70,9 @@ verifyCode.addEventListener("keydown", (e) => {
 });
 
 // Called by ViewController after it wrote the values.
-function settingsSaved(ticketNumber, code) {
+function settingsSaved(ticketNumber, code, mode = "fill") {
     select(ticketNumber);
+    selectMode(mode);
     if (document.activeElement !== verifyCode) verifyCode.value = code;
     status.textContent = "已儲存";
     status.classList.add("visible");

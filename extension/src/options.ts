@@ -8,15 +8,18 @@ const MAX_TICKETS = 4;
 for (let i = 0; i <= MAX_TICKETS; i++) ticketNumber.add(new Option(String(i), String(i)));
 const status = document.querySelector<HTMLElement>("#status")!;
 
-loadConfig().then((c) => {
+let current = await loadConfig();
+{
+  const c = current;
   ticketNumber.value = String(Math.min(c.ticketNumber, MAX_TICKETS));
   verifyCode.value = c.verifyCode;
-});
+}
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   verifyCode.value = verifyCode.value.trim();
-  await saveConfig({ ticketNumber: Number(ticketNumber.value), verifyCode: verifyCode.value });
+  current = { ...current, ticketNumber: Number(ticketNumber.value), verifyCode: verifyCode.value };
+  await saveConfig(current); // keeps settings this page doesn't show
   status.textContent = "已儲存";
   setTimeout(() => (status.textContent = ""), 1500);
 });

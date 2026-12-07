@@ -87,8 +87,13 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
         settings?.string(forKey: "verifyCode") ?? ""
     }
 
+    /// "fill" (type the captcha in) or "copy" (put it on the clipboard to paste).
+    private var captchaMode: String {
+        settings?.string(forKey: "captchaMode") == "copy" ? "copy" : "fill"
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        webView.evaluateJavaScript("loadSettings(\(ticketNumber), \(maxTicketNumber), \(settings != nil), \(jsString(verifyCode)))")
+        webView.evaluateJavaScript("loadSettings(\(ticketNumber), \(maxTicketNumber), \(settings != nil), \(jsString(verifyCode)), \(jsString(captchaMode)))")
 #if os(iOS)
         pageLoaded = true
         if UIApplication.shared.applicationState == .active { startPolling() } else { refreshExtensionState() }
@@ -149,7 +154,7 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        // Settings: { type: "save-settings", ticketNumber?: n, verifyCode?: s }
+        // Settings: { type: "save-settings", ticketNumber?: n, verifyCode?: s, captchaMode?: "fill" | "copy" }
         if let body = message.body as? [String: Any], body["type"] as? String == "save-settings" {
             if let n = body["ticketNumber"] as? Int, (0...maxTicketNumber).contains(n) {
                 settings?.set(n, forKey: "ticketNumber")
@@ -158,7 +163,10 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
                 let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
                 settings?.set(String(trimmed.prefix(maxVerifyCodeLength)), forKey: "verifyCode")
             }
-            webView.evaluateJavaScript("settingsSaved(\(ticketNumber), \(jsString(verifyCode)))")
+            if let mode = body["captchaMode"] as? String, ["fill", "copy"].contains(mode) {
+                settings?.set(mode, forKey: "captchaMode")
+            }
+            webView.evaluateJavaScript("settingsSaved(\(ticketNumber), \(jsString(verifyCode)), \(jsString(captchaMode)))")
             return
         }
 

@@ -18,6 +18,14 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       .catch((e) => sendResponse({ ok: false, error: String(e) }));
     return true;
   }
+  if (msg?.type === "copy-text") {
+    // The page can't write the clipboard without a user gesture; the native handler can.
+    chrome.runtime
+      .sendNativeMessage("application.id", { type: "copy-text", text: String(msg.text ?? "") })
+      .then(sendResponse)
+      .catch((e) => sendResponse({ ok: false, error: String(e) }));
+    return true;
+  }
   if (msg?.type !== "solve-captcha") return;
   infer(msg.tensor)
     .then((text) => sendResponse({ ok: true, text }))
