@@ -1,25 +1,68 @@
 import * as esbuild from "esbuild";
-import { cpSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import path from "node:path";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 
+// node build.mjs [--safari] [--watch]
+//   default:  Chrome build into dist/ (offscreen document runs the model)
+//   --safari: Safari build into dist-safari/ (background page runs the model)
 const watch = process.argv.includes("--watch");
-const out = "dist";
+const safari = process.argv.includes("--safari");
+const out = safari ? "dist-safari" : "dist";
 rmSync(out, { recursive: true, force: true });
 mkdirSync(`${out}/ort`, { recursive: true });
 mkdirSync(`${out}/models`, { recursive: true });
 
-cpSync("static", out, { recursive: true });
-cpSync("../models/captcha_model.onnx", `${out}/models/captcha_model.onnx`);
+// Safari: no offscreen document, and settings live in the app, not options.html.
+cpSync("static", out, {
+  recursive: true,
+  filter: (src) => !safari || !/(offscreen\.html|options\.html|manifest\.json)$/.test(src),
+});
+if (safari) cpSync("static-safari", out, { recursive: true });
+// Safari ships the int8 copy (about 1/4 of the fp32 size) to stay within iOS
+// extension memory limits; Chrome keeps the fp32 original. Both are served under the same
+// name so src/infer.ts doesn't care. Make the int8 copy with:
+//   uv run scripts/quantize_model.py
+const model = safari ? "../models/captcha_model.int8.onnx" : "../models/captcha_model.onnx";
+if (!existsSync(model)) throw new Error(`${model} not found; run: uv run scripts/quantize_model.py`);
+cpSync(model, `${out}/models/captcha_model.onnx`);
 const ortDist = "node_modules/onnxruntime-web/dist";
 for (const f of readdirSync(ortDist)) {
   if (/^ort-wasm-simd-threaded\.(wasm|mjs)$/.test(f)) cpSync(`${ortDist}/${f}`, `${out}/ort/${f}`);
 }
 
-const common = { bundle: true, target: "chrome120", outdir: out, logLevel: "info" };
+const common = {
+  bundle: true,
+  target: safari ? "safari16.4" : "chrome120",
+  outdir: out,
+  logLevel: "info",
+};
+// Safari: content.ts imports ./config-safari.ts in place of ./config.ts.
+const safariConfig = {
+  name: "safari-config",
+  setup(build) {
+    build.onResolve({ filter: /^\.\/config$/ }, (args) =>
+      args.importer.endsWith("config-safari.ts") ? undefined : { path: path.resolve("src/config-safari.ts") },
+    );
+  },
+};
+
 const builds = [
-  { ...common, entryPoints: ["src/content.ts"], format: "iife" },
-  { ...common, entryPoints: ["src/background.ts"], format: "esm" },
-  { ...common, entryPoints: ["src/offscreen.ts"], format: "esm" },
-  { ...common, entryPoints: ["src/options.ts"], format: "esm" },
+  { ...common, entryPoints: ["src/content.ts"], format: "iife", plugins: safari ? [safariConfig] : [] },
+  ...(safari
+    ? [
+        {
+          ...common,
+          entryPoints: { background: "src/background-safari.ts" },
+          // Classic script: Safari may ignore background "type": "module".
+          format: "iife",
+          define: { "import.meta.url": "self.location.href" },
+        },
+      ]
+    : [
+        { ...common, entryPoints: ["src/background.ts"], format: "esm" },
+        { ...common, entryPoints: ["src/offscreen.ts"], format: "esm" },
+        { ...common, entryPoints: ["src/options.ts"], format: "esm" },
+      ]),
 ];
 if (watch) {
   for (const b of builds) await (await esbuild.context(b)).watch();

@@ -4,7 +4,9 @@
   "description": "",
   "scripts": {
     "build": "node build.mjs",
+    "build:safari": "node build.mjs --safari",
     "watch": "node build.mjs --watch",
+    "watch:safari": "node build.mjs --safari --watch",
     "typecheck": "tsc"
   },
   "type": "module",

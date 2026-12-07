@@ -1,0 +1,192 @@
+:root {
+    color-scheme: light dark;
+    --bg: #f2f2f7;
+    --card: #fff;
+    --text: #000;
+    --secondary: #6c6c70;
+    --separator: rgba(60, 60, 67, 0.18);
+    --accent: #007aff;
+    --success: #34c759;
+    --danger: #ff3b30;
+    --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #000;
+        --card: #1c1c1e;
+        --text: #fff;
+        --secondary: #98989f;
+        --separator: rgba(84, 84, 88, 0.6);
+        --accent: #0a84ff;
+        --success: #30d158;
+        --danger: #ff453a;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: -apple-system-body;
+    /* Keep clear of the notch / home indicator in any orientation. */
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+main {
+    max-width: 560px; /* readable width on iPad / Mac, full width on iPhone */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+header img {
+    border-radius: 16px;
+}
+
+h1 {
+    margin: 0;
+    font: -apple-system-title2;
+    font-weight: 700;
+}
+
+h2 {
+    margin: 0 0 6px 16px;
+    font: -apple-system-footnote;
+    color: var(--secondary);
+    text-transform: uppercase;
+}
+
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 28px;
+}
+
+.status {
+    color: var(--success);
+    font: -apple-system-subheadline;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.status.visible {
+    opacity: 1;
+}
+
+/* iOS-style segmented control: large touch targets, stretches to the card width. */
+.segmented {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 9px;
+    background: rgba(118, 118, 128, 0.12);
+}
+
+.segmented button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    font: -apple-system-body;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.segmented button[aria-checked="true"] {
+    background: var(--card);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+    .segmented button[aria-checked="true"] {
+        background: #636366;
+    }
+}
+
+.footnote {
+    margin: 6px 16px 0;
+    font: -apple-system-footnote;
+    color: var(--secondary);
+}
+
+.footnote.error {
+    color: var(--danger);
+}
+
+.badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font: -apple-system-subheadline;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(118, 118, 128, 0.16);
+}
+
+/* No known state: hide the status row entirely. */
+body:not(.state-on, .state-off) .state-row { display: none; }
+
+button.open-preferences {
+    align-self: stretch;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font: -apple-system-body;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Platform / state visibility, toggled by Script.js show(). */
+body:not(.can-open) .can-open { display: none; }
+.card .footnote { margin: 0; }
+body:not(.platform-mac, .platform-ios) :is(.platform-mac, .platform-ios) { display: none; }
+body.platform-ios .platform-mac { display: none; }
+body.platform-mac .platform-ios { display: none; }
+body:not(.state-on, .state-off) :is(.state-on, .state-off) { display: none; }
+body.state-on :is(.state-off, .state-unknown) { display: none; }
+body.state-off :is(.state-on, .state-unknown) { display: none; }

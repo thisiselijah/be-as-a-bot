@@ -1,0 +1,1009 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7C53F5A030C69368001B584A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53F59F30C69368001B584A /* AppDelegate.swift */; };
+		7C53F5A230C69368001B584A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53F5A130C69368001B584A /* SceneDelegate.swift */; };
+		7C53F5A530C69368001B584A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5A330C69368001B584A /* LaunchScreen.storyboard */; };
+		7C53F5A830C69368001B584A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5A630C69368001B584A /* Main.storyboard */; };
+		7C53F5B130C69369001B584A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53F5B030C69369001B584A /* AppDelegate.swift */; };
+		7C53F5B430C69369001B584A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5B230C69369001B584A /* Main.storyboard */; };
+		7C53F5BB30C69369001B584A /* TixExtension Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7C53F5BA30C69369001B584A /* TixExtension Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7C53F5C530C69369001B584A /* TixExtension Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7C53F5C430C69369001B584A /* TixExtension Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7C53F5CA30C69369001B584A /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F58F30C69368001B584A /* Main.html */; };
+		7C53F5CB30C69369001B584A /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F58F30C69368001B584A /* Main.html */; };
+		7C53F5CC30C69369001B584A /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59130C69368001B584A /* Icon.png */; };
+		7C53F5CD30C69369001B584A /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59130C69368001B584A /* Icon.png */; };
+		7C53F5CE30C69369001B584A /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59230C69368001B584A /* Style.css */; };
+		7C53F5CF30C69369001B584A /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59230C69368001B584A /* Style.css */; };
+		7C53F5D030C69369001B584A /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59330C69368001B584A /* Script.js */; };
+		7C53F5D130C69369001B584A /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59330C69368001B584A /* Script.js */; };
+		7C53F5D230C69369001B584A /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53F59430C69368001B584A /* ViewController.swift */; };
+		7C53F5D330C69369001B584A /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53F59430C69368001B584A /* ViewController.swift */; };
+		7C53F5D430C69369001B584A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59530C69368001B584A /* Assets.xcassets */; };
+		7C53F5D530C69369001B584A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F59530C69368001B584A /* Assets.xcassets */; };
+		7C53F5D630C69369001B584A /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53F59730C69368001B584A /* SafariWebExtensionHandler.swift */; };
+		7C53F5D730C69369001B584A /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C53F59730C69368001B584A /* SafariWebExtensionHandler.swift */; };
+		7C53F5F030C69369001B584A /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5E930C69369001B584A /* background.js */; };
+		7C53F5F230C69369001B584A /* ort in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5EB30C69369001B584A /* ort */; };
+		7C53F5F330C69369001B584A /* models in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5EC30C69369001B584A /* models */; };
+		14F02D6F734CDDF0517EDE54 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 4769A04607B5CAE7A70BA654 /* icons */; };
+		7C53F5F430C69369001B584A /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5ED30C69369001B584A /* manifest.json */; };
+		7C53F5F630C69369001B584A /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5EF30C69369001B584A /* content.js */; };
+		7C53F5F730C69369001B584A /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5E930C69369001B584A /* background.js */; };
+		7C53F5F930C69369001B584A /* ort in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5EB30C69369001B584A /* ort */; };
+		7C53F5FA30C69369001B584A /* models in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5EC30C69369001B584A /* models */; };
+		E813CD31D8BD6994FC205DA4 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 4769A04607B5CAE7A70BA654 /* icons */; };
+		7C53F5FB30C69369001B584A /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5ED30C69369001B584A /* manifest.json */; };
+		7C53F5FD30C69369001B584A /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 7C53F5EF30C69369001B584A /* content.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7C53F5BC30C69369001B584A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7C53F58930C69368001B584A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7C53F5B930C69369001B584A;
+			remoteInfo = "TixExtension Extension (iOS)";
+		};
+		7C53F5C630C69369001B584A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7C53F58930C69368001B584A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7C53F5C330C69369001B584A;
+			remoteInfo = "TixExtension Extension (macOS)";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7C53F5DD30C69369001B584A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7C53F5BB30C69369001B584A /* TixExtension Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5E430C69369001B584A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7C53F5C530C69369001B584A /* TixExtension Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		7C53F59030C69368001B584A /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		7C53F59130C69368001B584A /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		7C53F59230C69368001B584A /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		7C53F59330C69368001B584A /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		7C53F59430C69368001B584A /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		7C53F59530C69368001B584A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7C53F59730C69368001B584A /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		7C53F59C30C69368001B584A /* TixExtension.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TixExtension.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C53F59F30C69368001B584A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		7C53F5A130C69368001B584A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		7C53F5A430C69368001B584A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		7C53F5A730C69368001B584A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		7C53F5A930C69368001B584A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7C53F5AE30C69369001B584A /* TixExtension.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TixExtension.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C53F5B030C69369001B584A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		7C53F5B330C69369001B584A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		7C53F5B530C69369001B584A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7C53F5BA30C69369001B584A /* TixExtension Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "TixExtension Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C53F5BF30C69369001B584A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7C53F5C430C69369001B584A /* TixExtension Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "TixExtension Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C53F5C930C69369001B584A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		7C53F5E930C69369001B584A /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = "../../../extension/dist-safari/background.js"; sourceTree = "<group>"; };
+		7C53F5EB30C69369001B584A /* ort */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ort; path = "../../../extension/dist-safari/ort"; sourceTree = "<group>"; };
+		7C53F5EC30C69369001B584A /* models */ = {isa = PBXFileReference; lastKnownFileType = folder; name = models; path = "../../../extension/dist-safari/models"; sourceTree = "<group>"; };
+		4769A04607B5CAE7A70BA654 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = "../../../extension/dist-safari/icons"; sourceTree = "<group>"; };
+		7C53F5ED30C69369001B584A /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = "../../../extension/dist-safari/manifest.json"; sourceTree = "<group>"; };
+		7C53F5EF30C69369001B584A /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = "../../../extension/dist-safari/content.js"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7C53F59930C69368001B584A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5AB30C69369001B584A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5B730C69369001B584A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5C130C69369001B584A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7C53F58830C69368001B584A = {
+			isa = PBXGroup;
+			children = (
+				7C53F58D30C69368001B584A /* Shared (App) */,
+				7C53F59630C69368001B584A /* Shared (Extension) */,
+				7C53F59E30C69368001B584A /* iOS (App) */,
+				7C53F5AF30C69369001B584A /* macOS (App) */,
+				7C53F5BE30C69369001B584A /* iOS (Extension) */,
+				7C53F5C830C69369001B584A /* macOS (Extension) */,
+				7C53F59D30C69368001B584A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7C53F58D30C69368001B584A /* Shared (App) */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F59430C69368001B584A /* ViewController.swift */,
+				7C53F59530C69368001B584A /* Assets.xcassets */,
+				7C53F58E30C69368001B584A /* Resources */,
+			);
+			path = "Shared (App)";
+			sourceTree = "<group>";
+		};
+		7C53F58E30C69368001B584A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F58F30C69368001B584A /* Main.html */,
+				7C53F59130C69368001B584A /* Icon.png */,
+				7C53F59230C69368001B584A /* Style.css */,
+				7C53F59330C69368001B584A /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7C53F59630C69368001B584A /* Shared (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F5E830C69369001B584A /* Resources */,
+				7C53F59730C69368001B584A /* SafariWebExtensionHandler.swift */,
+			);
+			path = "Shared (Extension)";
+			sourceTree = "<group>";
+		};
+		7C53F59D30C69368001B584A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F59C30C69368001B584A /* TixExtension.app */,
+				7C53F5AE30C69369001B584A /* TixExtension.app */,
+				7C53F5BA30C69369001B584A /* TixExtension Extension.appex */,
+				7C53F5C430C69369001B584A /* TixExtension Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7C53F59E30C69368001B584A /* iOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F59F30C69368001B584A /* AppDelegate.swift */,
+				7C53F5A130C69368001B584A /* SceneDelegate.swift */,
+				7C53F5A330C69368001B584A /* LaunchScreen.storyboard */,
+				7C53F5A630C69368001B584A /* Main.storyboard */,
+				7C53F5A930C69368001B584A /* Info.plist */,
+			);
+			path = "iOS (App)";
+			sourceTree = "<group>";
+		};
+		7C53F5AF30C69369001B584A /* macOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F5B030C69369001B584A /* AppDelegate.swift */,
+				7C53F5B230C69369001B584A /* Main.storyboard */,
+				7C53F5B530C69369001B584A /* Info.plist */,
+			);
+			path = "macOS (App)";
+			sourceTree = "<group>";
+		};
+		7C53F5BE30C69369001B584A /* iOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F5BF30C69369001B584A /* Info.plist */,
+			);
+			path = "iOS (Extension)";
+			sourceTree = "<group>";
+		};
+		7C53F5C830C69369001B584A /* macOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F5C930C69369001B584A /* Info.plist */,
+			);
+			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		7C53F5E830C69369001B584A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7C53F5E930C69369001B584A /* background.js */,
+				7C53F5EB30C69369001B584A /* ort */,
+				7C53F5EC30C69369001B584A /* models */,
+				4769A04607B5CAE7A70BA654 /* icons */,
+				7C53F5ED30C69369001B584A /* manifest.json */,
+				7C53F5EF30C69369001B584A /* content.js */,
+			);
+			name = Resources;
+			path = "Shared (Extension)";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7C53F59B30C69368001B584A /* TixExtension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7C53F5DE30C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension (iOS)" */;
+			buildPhases = (
+				7C53F59830C69368001B584A /* Sources */,
+				7C53F59930C69368001B584A /* Frameworks */,
+				7C53F59A30C69368001B584A /* Resources */,
+				7C53F5DD30C69369001B584A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7C53F5BD30C69369001B584A /* PBXTargetDependency */,
+			);
+			name = "TixExtension (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "TixExtension (iOS)";
+			productReference = 7C53F59C30C69368001B584A /* TixExtension.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7C53F5AD30C69369001B584A /* TixExtension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7C53F5E530C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension (macOS)" */;
+			buildPhases = (
+				7C53F5AA30C69369001B584A /* Sources */,
+				7C53F5AB30C69369001B584A /* Frameworks */,
+				7C53F5AC30C69369001B584A /* Resources */,
+				7C53F5E430C69369001B584A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7C53F5C730C69369001B584A /* PBXTargetDependency */,
+			);
+			name = "TixExtension (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "TixExtension (macOS)";
+			productReference = 7C53F5AE30C69369001B584A /* TixExtension.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7C53F5B930C69369001B584A /* TixExtension Extension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7C53F5DA30C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension Extension (iOS)" */;
+			buildPhases = (
+				7C53F5B630C69369001B584A /* Sources */,
+				7C53F5B730C69369001B584A /* Frameworks */,
+				7C53F5B830C69369001B584A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TixExtension Extension (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "TixExtension Extension (iOS)";
+			productReference = 7C53F5BA30C69369001B584A /* TixExtension Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7C53F5C330C69369001B584A /* TixExtension Extension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7C53F5E130C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension Extension (macOS)" */;
+			buildPhases = (
+				7C53F5C030C69369001B584A /* Sources */,
+				7C53F5C130C69369001B584A /* Frameworks */,
+				7C53F5C230C69369001B584A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TixExtension Extension (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "TixExtension Extension (macOS)";
+			productReference = 7C53F5C430C69369001B584A /* TixExtension Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7C53F58930C69368001B584A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					7C53F59B30C69368001B584A = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					7C53F5AD30C69369001B584A = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					7C53F5B930C69369001B584A = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					7C53F5C330C69369001B584A = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 7C53F58C30C69368001B584A /* Build configuration list for PBXProject "TixExtension" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 7C53F58830C69368001B584A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7C53F59D30C69368001B584A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7C53F59B30C69368001B584A /* TixExtension (iOS) */,
+				7C53F5AD30C69369001B584A /* TixExtension (macOS) */,
+				7C53F5B930C69369001B584A /* TixExtension Extension (iOS) */,
+				7C53F5C330C69369001B584A /* TixExtension Extension (macOS) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7C53F59A30C69368001B584A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5CC30C69369001B584A /* Icon.png in Resources */,
+				7C53F5A530C69368001B584A /* LaunchScreen.storyboard in Resources */,
+				7C53F5CA30C69369001B584A /* Main.html in Resources */,
+				7C53F5D030C69369001B584A /* Script.js in Resources */,
+				7C53F5D430C69369001B584A /* Assets.xcassets in Resources */,
+				7C53F5A830C69368001B584A /* Main.storyboard in Resources */,
+				7C53F5CE30C69369001B584A /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5AC30C69369001B584A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5CD30C69369001B584A /* Icon.png in Resources */,
+				7C53F5CF30C69369001B584A /* Style.css in Resources */,
+				7C53F5B430C69369001B584A /* Main.storyboard in Resources */,
+				7C53F5D130C69369001B584A /* Script.js in Resources */,
+				7C53F5D530C69369001B584A /* Assets.xcassets in Resources */,
+				7C53F5CB30C69369001B584A /* Main.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5B830C69369001B584A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5F930C69369001B584A /* ort in Resources */,
+				7C53F5F730C69369001B584A /* background.js in Resources */,
+				7C53F5FB30C69369001B584A /* manifest.json in Resources */,
+				7C53F5FA30C69369001B584A /* models in Resources */,
+				E813CD31D8BD6994FC205DA4 /* icons in Resources */,
+				7C53F5FD30C69369001B584A /* content.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5C230C69369001B584A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5F230C69369001B584A /* ort in Resources */,
+				7C53F5F030C69369001B584A /* background.js in Resources */,
+				7C53F5F430C69369001B584A /* manifest.json in Resources */,
+				7C53F5F330C69369001B584A /* models in Resources */,
+				14F02D6F734CDDF0517EDE54 /* icons in Resources */,
+				7C53F5F630C69369001B584A /* content.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7C53F59830C69368001B584A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5D230C69369001B584A /* ViewController.swift in Sources */,
+				7C53F5A030C69368001B584A /* AppDelegate.swift in Sources */,
+				7C53F5A230C69368001B584A /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5AA30C69369001B584A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5D330C69369001B584A /* ViewController.swift in Sources */,
+				7C53F5B130C69369001B584A /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5B630C69369001B584A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5D630C69369001B584A /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C53F5C030C69369001B584A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C53F5D730C69369001B584A /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7C53F5BD30C69369001B584A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7C53F5B930C69369001B584A /* TixExtension Extension (iOS) */;
+			targetProxy = 7C53F5BC30C69369001B584A /* PBXContainerItemProxy */;
+		};
+		7C53F5C730C69369001B584A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7C53F5C330C69369001B584A /* TixExtension Extension (macOS) */;
+			targetProxy = 7C53F5C630C69369001B584A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		7C53F58F30C69368001B584A /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7C53F59030C69368001B584A /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		7C53F5A330C69368001B584A /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7C53F5A430C69368001B584A /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		7C53F5A630C69368001B584A /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7C53F5A730C69368001B584A /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		7C53F5B230C69369001B584A /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7C53F5B330C69369001B584A /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		7C53F5D830C69369001B584A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7C53F5D930C69369001B584A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		7C53F5DB30C69369001B584A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TixExtension Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension.Extension;
+				PRODUCT_NAME = "TixExtension Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7C53F5DC30C69369001B584A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TixExtension Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension.Extension;
+				PRODUCT_NAME = "TixExtension Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7C53F5DF30C69369001B584A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TixExtension;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension;
+				PRODUCT_NAME = TixExtension;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7C53F5E030C69369001B584A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TixExtension;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension;
+				PRODUCT_NAME = TixExtension;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7C53F5E230C69369001B584A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TixExtension Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension.Extension;
+				PRODUCT_NAME = "TixExtension Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7C53F5E330C69369001B584A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TixExtension Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension.Extension;
+				PRODUCT_NAME = "TixExtension Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7C53F5E630C69369001B584A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TixExtension;
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension;
+				PRODUCT_NAME = TixExtension;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7C53F5E730C69369001B584A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = TixExtension.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T3MK5FVWRM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TixExtension;
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = thisiselijah.tixextension;
+				PRODUCT_NAME = TixExtension;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7C53F58C30C69368001B584A /* Build configuration list for PBXProject "TixExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C53F5D830C69369001B584A /* Debug */,
+				7C53F5D930C69369001B584A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7C53F5DA30C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension Extension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C53F5DB30C69369001B584A /* Debug */,
+				7C53F5DC30C69369001B584A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7C53F5DE30C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C53F5DF30C69369001B584A /* Debug */,
+				7C53F5E030C69369001B584A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7C53F5E130C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension Extension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C53F5E230C69369001B584A /* Debug */,
+				7C53F5E330C69369001B584A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7C53F5E530C69369001B584A /* Build configuration list for PBXNativeTarget "TixExtension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C53F5E630C69369001B584A /* Debug */,
+				7C53F5E730C69369001B584A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7C53F58930C69368001B584A /* Project object */;
+}

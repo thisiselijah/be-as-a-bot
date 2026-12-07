@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <link rel="stylesheet" href="../Style.css">
+    <script src="../Script.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <img src="../Icon.png" width="72" height="72" alt="">
+            <h1>TixExtension</h1>
+        </header>
+
+        <section aria-labelledby="settings-title">
+            <h2 id="settings-title">設定</h2>
+            <div class="card">
+                <div class="row">
+                    <span id="ticket-label">票數</span>
+                    <span id="status" class="status" role="status" aria-live="polite"></span>
+                </div>
+                <div class="segmented" id="ticketNumber" role="radiogroup" aria-labelledby="ticket-label"></div>
+            </div>
+            <p class="footnote">選 0 則不自動選擇票數。變更會在 Safari 重新整理頁面後生效。</p>
+            <p class="footnote error" id="settings-error" hidden>無法存取 App Group，設定無法傳給延伸功能。請確認 Xcode 中 App 與 Extension 都已加入 App Group。</p>
+        </section>
+
+        <section aria-labelledby="enable-title">
+            <h2 id="enable-title">啟用延伸功能</h2>
+            <div class="card">
+                <div class="row state-row">
+                    <span>狀態</span>
+                    <span class="badge state-on">已開啟</span>
+                    <span class="badge state-off">尚未開啟</span>
+                </div>
+                <p class="state-off">請開啟 TixExtension，並將 tixcraft.com 設為「允許」。</p>
+                <p class="state-on">記得將 tixcraft.com 設為「允許」，延伸功能才會在網站上執行。</p>
+                <p class="state-unknown platform-ios">設定 → App → Safari → 延伸功能 → TixExtension：開啟，並將 tixcraft.com 設為「允許」。</p>
+                <p class="state-unknown platform-mac">請在 Safari 設定的「延伸功能」中開啟 TixExtension。</p>
+                <button class="open-preferences can-open">
+                    <span class="platform-ios">開啟 Safari 延伸功能設定</span>
+                    <span class="platform-mac">結束並開啟 Safari 設定…</span>
+                </button>
+                <p class="footnote error" id="open-error" hidden>無法開啟設定，請手動前往：設定 → App → Safari → 延伸功能 → TixExtension。</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

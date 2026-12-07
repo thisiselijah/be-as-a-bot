@@ -10,3 +10,35 @@ npm run build
 開啟 Chrome → `chrome://extensions` → 開啟「開發人員模式」→「載入未封裝項目」→ 選擇 `extension/dist`。
 
 更新程式碼後重新執行 `npm run build`，再到 `chrome://extensions` 按外掛的重新載入。
+
+## Safari（iOS / macOS）
+
+Safari 沒有 `chrome.offscreen`，所以 Safari 版改在非常駐的 background page 裡直接執行模型（`src/background-safari.ts`），其他程式碼與 Chrome 版共用。
+
+Safari 版沒有 options 頁面，**設定直接在 TixExtension App 裡調整**：
+
+- App 把設定寫進 App Group `group.thisiselijah.tixextension`。
+- 擴充功能的 background 透過 `sendNativeMessage` 向 `SafariWebExtensionHandler.swift` 讀取設定（`src/config-safari.ts` 在建置時會取代 `src/config.ts`）。
+- 在 App 改完設定後，回到 Safari 重新整理頁面就會生效。
+
+Safari 版使用 int8 量化的模型 `models/captcha_model.int8.onnx`（2.0 MB，fp32 模型是 7.3 MB），以符合 iOS 對擴充功能的記憶體限制。Chrome 版使用 fp32 模型。目前的模型是剪枝 70% 的 ResNet-18 + Transformer，見根目錄 README 的「剪枝實驗」。
+
+```sh
+uv run scripts/quantize_model.py   # 從原始模型產生 int8 版本（原始檔不會被修改）
+# 也可以順便在 test set 上比較兩個模型的準確率：uv run scripts/quantize_model.py --eval data/labeled
+npm run build:safari               # 輸出到 extension/dist-safari
+```
+
+Xcode 專案在 `safari/TixExtension`，它直接參照 `extension/dist-safari` 的檔案，所以改完程式碼只要重跑 `npm run build:safari`，再用 Xcode 重新建置即可。
+
+### 裝到 iPhone
+
+1. Xcode → Settings → Components：安裝對應 iPhone 版本的 iOS platform。
+2. 開啟 `safari/TixExtension/TixExtension.xcodeproj`，在 Signing & Capabilities 裡，App 和 Extension 兩個 target 都選你的 Team。免費 Apple ID 也可以，但每 7 天要重新安裝一次。如果 bundle id 衝突，請改掉 `local.tixextension`。
+3. iPhone 開啟「設定 → 隱私權與安全性 → 開發者模式」。
+4. Scheme 選 `TixExtension (iOS)`，目標選你的 iPhone，按下 Run。
+5. iPhone：「設定 → App → Safari → 延伸功能 → TixExtension」，開啟後把 tixcraft.com 設為「允許」。
+
+### 在 Mac 上測試
+
+Scheme 選 `TixExtension (macOS)` 並執行 → Safari 設定 → 延伸功能 → 勾選 TixExtension。未簽署的版本需要先在「設定 → 開發者」裡開啟「允許未簽署的延伸功能」。
