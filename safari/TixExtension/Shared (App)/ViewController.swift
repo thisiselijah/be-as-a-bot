@@ -23,6 +23,14 @@ let extensionBundleIdentifier = "thisiselijah.tixextension.Extension"
 let appGroup = "group.thisiselijah.tixextension"
 let defaultTicketNumber = 1
 let maxTicketNumber = 4
+let maxVerifyCodeLength = 64
+
+/// A Swift string as a JavaScript string literal (JSON escaping; works on macOS 10.14,
+/// where JSONEncoder can't encode a bare string).
+func jsString(_ s: String) -> String {
+    let array = String(data: try! JSONSerialization.data(withJSONObject: [s]), encoding: .utf8)!
+    return String(array.dropFirst().dropLast()) // ["..."] -> "..."
+}
 
 class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMessageHandler {
 
@@ -75,8 +83,12 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
         settings?.object(forKey: "ticketNumber") as? Int ?? defaultTicketNumber
     }
 
+    private var verifyCode: String {
+        settings?.string(forKey: "verifyCode") ?? ""
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        webView.evaluateJavaScript("loadSettings(\(ticketNumber), \(maxTicketNumber), \(settings != nil))")
+        webView.evaluateJavaScript("loadSettings(\(ticketNumber), \(maxTicketNumber), \(settings != nil), \(jsString(verifyCode)))")
 #if os(iOS)
         pageLoaded = true
         if UIApplication.shared.applicationState == .active { startPolling() } else { refreshExtensionState() }
@@ -137,11 +149,16 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        // Settings: { type: "save-settings", ticketNumber: n }
-        if let body = message.body as? [String: Any], body["type"] as? String == "save-settings",
-           let n = body["ticketNumber"] as? Int, (0...maxTicketNumber).contains(n) {
-            settings?.set(n, forKey: "ticketNumber")
-            webView.evaluateJavaScript("settingsSaved(\(ticketNumber))")
+        // Settings: { type: "save-settings", ticketNumber?: n, verifyCode?: s }
+        if let body = message.body as? [String: Any], body["type"] as? String == "save-settings" {
+            if let n = body["ticketNumber"] as? Int, (0...maxTicketNumber).contains(n) {
+                settings?.set(n, forKey: "ticketNumber")
+            }
+            if let code = body["verifyCode"] as? String {
+                let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
+                settings?.set(String(trimmed.prefix(maxVerifyCodeLength)), forKey: "verifyCode")
+            }
+            webView.evaluateJavaScript("settingsSaved(\(ticketNumber), \(jsString(verifyCode)))")
             return
         }
 

@@ -29,7 +29,8 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
             if let defaults = UserDefaults(suiteName: appGroup) {
                 // Missing key = never configured in the app: use the extension default (1).
                 let ticketNumber = defaults.object(forKey: "ticketNumber") as? Int ?? 1
-                reply = ["ok": true, "config": ["ticketNumber": ticketNumber]]
+                let verifyCode = defaults.string(forKey: "verifyCode") ?? ""
+                reply = ["ok": true, "config": ["ticketNumber": ticketNumber, "verifyCode": verifyCode]]
             } else {
                 reply = ["ok": false, "error": "App Group \(appGroup) unavailable"]
             }

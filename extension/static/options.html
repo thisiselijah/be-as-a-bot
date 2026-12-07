@@ -18,7 +18,8 @@
         appearance: none;
         cursor: pointer;
       }
-      select:focus { outline: 2px solid #8ab4f8; outline-offset: 1px; }
+      input[type="text"] { width: 100%; box-sizing: border-box; padding: 6px 10px; font: inherit; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+      select:focus, input:focus { outline: 2px solid #8ab4f8; outline-offset: 1px; }
       .hint { color: #666; font-size: 12px; margin: 6px 0 16px; }
       .actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
       #status { color: #2a7; }
@@ -31,6 +32,9 @@
         <label for="ticketNumber">票數</label>
         <select id="ticketNumber"></select>
         <p class="hint">設 0 則不自動選擇</p>
+        <label for="verifyCode">驗證碼</label>
+        <input id="verifyCode" type="text" autocomplete="off" spellcheck="false" maxlength="64" />
+        <p class="hint">購票前的驗證頁（例如序號、信用卡前幾碼）出現輸入框時自動填入；留空則不填</p>
         <div class="actions"><span id="status"></span><button type="submit">儲存</button></div>
       </form>
     </section>

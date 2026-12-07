@@ -8,7 +8,7 @@ export { type Config, DEFAULT_CONFIG };
 export async function loadConfig(): Promise<Config> {
   try {
     const res = await chrome.runtime.sendMessage({ type: "get-config" });
-    if (res?.ok) return { ...DEFAULT_CONFIG, ...res.config };
+    if (res?.ok) return { ...DEFAULT_CONFIG, ...res.config }; // older apps don't send verifyCode
     console.warn("[captcha-solver] 讀取 App 設定失敗，使用預設值", res?.error);
   } catch (e) {
     console.warn("[captcha-solver] 讀取 App 設定失敗，使用預設值", e);

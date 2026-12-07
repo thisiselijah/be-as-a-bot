@@ -11,6 +11,15 @@ npm run build
 
 更新程式碼後重新執行 `npm run build`，再到 `chrome://extensions` 按外掛的重新載入。
 
+## 設定
+
+Chrome 版在擴充功能的「選項」頁設定，Safari 版在 TixExtension App 裡設定。
+
+| 設定 | 作用 |
+|---|---|
+| 票數 | 在 `#TicketForm_ticketPrice_*` 自動選擇的張數；設 0 則不選 |
+| 驗證碼 | 購票前的驗證頁出現 `#form-ticket-verify` 的輸入框時自動填入（例如序號、信用卡前幾碼）。只填空白的輸入框，不會自動送出；留空則不填 |
+
 ## Safari（iOS / macOS）
 
 Safari 沒有 `chrome.offscreen`，所以 Safari 版改在非常駐的 background page 裡直接執行模型（`src/background-safari.ts`），其他程式碼與 Chrome 版共用。

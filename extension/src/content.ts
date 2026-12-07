@@ -4,6 +4,7 @@ import { preprocess } from "./preprocess";
 const IMG_SELECTOR = "#TicketForm_verifyCode-image";
 const INPUT_SELECTOR = "#TicketForm_verifyCode";
 const AGREE_SELECTOR = "#TicketForm_agree";
+const VERIFY_SELECTOR = "#form-ticket-verify > div.col-md-12.col-xs-12.text-center.py-3.promo-box > input";
 const TAG = "[captcha-solver]";
 
 // Checkboxes we already handled; if the user unchecks one, leave it unchecked.
@@ -45,6 +46,21 @@ function checkTicketPrice(): void {
     console.info(TAG, `已選擇 ${values[0]} 張`, `#${sel.id}`);
     return;
   }
+}
+
+// Verify inputs we already handled; a value the user types afterwards is kept.
+const verified = new WeakSet<HTMLInputElement>();
+
+/** Pre-fill the verify page's code (e.g. presale code) from the settings, once per input. */
+function checkVerifyCode(): void {
+  const code = config?.verifyCode ?? "";
+  if (!code) return;
+  const input = document.querySelector<HTMLInputElement>(VERIFY_SELECTOR);
+  if (!(input instanceof HTMLInputElement) || verified.has(input)) return;
+  verified.add(input);
+  if (input.value || input.disabled || input.readOnly) return; // don't overwrite what's there
+  fill(input, code);
+  console.info(TAG, "已填入驗證碼", VERIFY_SELECTOR);
 }
 
 let solvedSrc: string | null = null; // src of the captcha we already filled
@@ -115,6 +131,7 @@ let warmedUp = false;
 function check(): void {
   checkAgree();
   checkTicketPrice();
+  checkVerifyCode();
   const img = document.querySelector<HTMLImageElement>(IMG_SELECTOR);
   if (!warmedUp && (img || document.querySelector(INPUT_SELECTOR))) {
     // Load the model while the captcha image is still downloading.

@@ -19,6 +19,7 @@ function openSettingsFailed() {
 }
 
 const group = document.getElementById("ticketNumber");
+const verifyCode = document.getElementById("verifyCode");
 const status = document.getElementById("status");
 let statusTimer;
 
@@ -26,8 +27,8 @@ function select(n) {
     for (const b of group.children) b.setAttribute("aria-checked", String(Number(b.value) === n));
 }
 
-// Called by ViewController with the stored value.
-function loadSettings(ticketNumber, max, groupAvailable) {
+// Called by ViewController with the stored values.
+function loadSettings(ticketNumber, max, groupAvailable, code = "") {
     group.replaceChildren();
     for (let i = 0; i <= max; i++) {
         const b = document.createElement("button");
@@ -42,12 +43,23 @@ function loadSettings(ticketNumber, max, groupAvailable) {
         group.append(b);
     }
     select(ticketNumber);
+    verifyCode.value = code;
     document.getElementById("settings-error").hidden = groupAvailable;
 }
 
-// Called by ViewController after it wrote the value.
-function settingsSaved(ticketNumber) {
+// Saved when editing ends (return key or leaving the field).
+verifyCode.addEventListener("change", () => {
+    verifyCode.value = verifyCode.value.trim();
+    webkit.messageHandlers.controller.postMessage({ type: "save-settings", verifyCode: verifyCode.value });
+});
+verifyCode.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") verifyCode.blur(); // closes the keyboard and fires "change"
+});
+
+// Called by ViewController after it wrote the values.
+function settingsSaved(ticketNumber, code) {
     select(ticketNumber);
+    if (document.activeElement !== verifyCode) verifyCode.value = code;
     status.textContent = "已儲存";
     status.classList.add("visible");
     clearTimeout(statusTimer);

@@ -190,3 +190,35 @@ body.platform-mac .platform-ios { display: none; }
 body:not(.state-on, .state-off) :is(.state-on, .state-off) { display: none; }
 body.state-on :is(.state-off, .state-unknown) { display: none; }
 body.state-off :is(.state-on, .state-unknown) { display: none; }
+
+/* Text field (verify code). Text must stay selectable / editable despite the
+   global user-select: none; 17px body font also keeps iOS from zooming on focus. */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--separator);
+}
+
+.field input {
+    -webkit-user-select: text;
+    user-select: text;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 9px;
+    background: rgba(118, 118, 128, 0.12);
+    color: var(--text);
+    font: -apple-system-body;
+}
+
+.field input::placeholder {
+    color: var(--secondary);
+}
+
+.field input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+}
