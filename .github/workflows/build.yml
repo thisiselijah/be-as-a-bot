@@ -1,6 +1,6 @@
 # Builds the Chrome extension zip and an unsigned iOS IPA (app + Safari extension).
 # Every run uploads both as workflow artifacts; a pushed v* tag also attaches
-# them to a GitHub release.
+# them to its GitHub release (created if it doesn't exist yet).
 name: Build extensions
 
 on:
@@ -62,6 +62,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           merge-multiple: true
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes tix_extension-chrome.zip TixExtension-unsigned.ipa
+      # The release may already exist (created on github.com, which also pushes
+      # the tag): then attach the files to it instead of creating it.
+      - run: |
+          files="tix_extension-chrome.zip TixExtension-unsigned.ipa"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber $files
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes $files
+          fi
         env:
           GH_TOKEN: ${{ github.token }}

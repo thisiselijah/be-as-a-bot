@@ -53,4 +53,4 @@ npm run build:safari && ../safari/build-ipa.sh
 
 IPA 沒有簽章，無法直接安裝到 iPhone。用 AltStore、Sideloadly 這類工具安裝時，會用你的 Apple ID 重新簽章。
 
-GitHub Actions（`.github/workflows/build.yml`）在每次 push 到 `main` 和每個 PR 時都會產生這兩個檔案，可以在該次執行的 Artifacts 下載。push `v*` tag（例如 `git tag v0.1.0 && git push origin v0.1.0`）時，還會建立 GitHub Release 並附上這兩個檔案。
+GitHub Actions（`.github/workflows/build.yml`）在每次 push 到 `main` 和每個 PR 時都會產生這兩個檔案，可以在該次執行的 Artifacts 下載。push `v*` tag（例如 `git tag v0.1.0 && git push origin v0.1.0`）時，還會把這兩個檔案附到同名的 GitHub Release；Release 不存在的話會自動建立。也可以先在 GitHub 網頁上建立 Release（會同時建立 tag），檔案會在幾分鐘後附上。
