@@ -36,13 +36,16 @@ const common = {
   outdir: out,
   logLevel: "info",
 };
-// Safari: content.ts imports ./config-safari.ts in place of ./config.ts.
+// Safari: content.ts imports ./config-safari.ts in place of ./config.ts (settings come
+// from the app) and ./input-synthetic.ts in place of ./input.ts (no chrome.debugger).
+const safariModules = { "./config": "src/config-safari.ts", "./input": "src/input-synthetic.ts" };
 const safariConfig = {
-  name: "safari-config",
+  name: "safari-modules",
   setup(build) {
-    build.onResolve({ filter: /^\.\/config$/ }, (args) =>
-      args.importer.endsWith("config-safari.ts") ? undefined : { path: path.resolve("src/config-safari.ts") },
-    );
+    build.onResolve({ filter: /^\.\/(config|input)$/ }, (args) => {
+      const replacement = path.resolve(safariModules[args.path]);
+      return args.importer === replacement ? undefined : { path: replacement };
+    });
   },
 };
 

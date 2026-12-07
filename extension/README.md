@@ -20,6 +20,15 @@ Chrome 版在擴充功能的「選項」頁設定，Safari 版在 TixExtension A
 | 票數 | 在 `#TicketForm_ticketPrice_*` 自動選擇的張數；設 0 則不選 |
 | 驗證碼 | 購票前的驗證頁出現 `#form-ticket-verify` 的輸入框時自動填入（例如序號、信用卡前幾碼）。只填空白的輸入框，不會自動送出；留空則不填 |
 
+### 填入方式
+
+- **Chrome**：透過 `chrome.debugger`（CDP `Input.dispatchKeyEvent`）模擬真的鍵盤輸入，網頁收到的事件都是 `isTrusted: true`。
+  - 同意條款是按 Space 勾選，票數是在下拉選單上打數字選取，文字欄位則是逐字輸入。
+  - 擴充功能連上分頁期間，Chrome 會在上方顯示「tix_extension 已開始對這個瀏覽器進行偵錯」，這是正常現象。
+  - 如果關掉這個提示列，之後到瀏覽器重開前，都會改用一般腳本事件（`isTrusted: false`）填入。
+  - 安裝時會要求 `debugger` 權限。
+- **Safari**：沒有對應的 API，用一般腳本事件填入（`src/input-synthetic.ts`）。
+
 ## Safari（iOS / macOS）
 
 Safari 沒有 `chrome.offscreen`，所以 Safari 版改在非常駐的 background page 裡直接執行模型（`src/background-safari.ts`），其他程式碼與 Chrome 版共用。

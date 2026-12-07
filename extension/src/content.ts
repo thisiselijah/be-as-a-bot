@@ -1,4 +1,5 @@
 import { type Config, loadConfig } from "./config";
+import { check as checkBox, fillText, selectValue } from "./input";
 import { preprocess } from "./preprocess";
 
 const IMG_SELECTOR = "#TicketForm_verifyCode-image";
@@ -14,10 +15,8 @@ function checkAgree(): void {
   const box = document.querySelector<HTMLInputElement>(AGREE_SELECTOR);
   if (!(box instanceof HTMLInputElement) || agreed.has(box)) return;
   agreed.add(box);
-  // click() toggles it and fires the same input/change/click events as a real click.
   if (!box.checked && !box.disabled) {
-    box.click();
-    console.info(TAG, "已勾選", AGREE_SELECTOR);
+    void checkBox(box).then((how) => console.info(TAG, "已勾選", AGREE_SELECTOR, how));
   }
 }
 
@@ -40,10 +39,7 @@ function checkTicketPrice(): void {
       .sort((a, b) => Number(b) - Number(a));
     if (values.length === 0) continue; // sold out / no option for this type, try the next
     priced.add(sel);
-    sel.value = values[0];
-    sel.dispatchEvent(new Event("input", { bubbles: true }));
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    console.info(TAG, `已選擇 ${values[0]} 張`, `#${sel.id}`);
+    void selectValue(sel, values[0]).then((how) => console.info(TAG, `已選擇 ${values[0]} 張`, `#${sel.id}`, how));
     return;
   }
 }
@@ -59,8 +55,7 @@ function checkVerifyCode(): void {
   if (!(input instanceof HTMLInputElement) || verified.has(input)) return;
   verified.add(input);
   if (input.value || input.disabled || input.readOnly) return; // don't overwrite what's there
-  fill(input, code);
-  console.info(TAG, "已填入驗證碼", VERIFY_SELECTOR);
+  void fillText(input, code).then((how) => console.info(TAG, "已填入驗證碼", VERIFY_SELECTOR, how));
 }
 
 let solvedSrc: string | null = null; // src of the captcha we already filled
@@ -78,14 +73,6 @@ function readPixels(img: HTMLImageElement): { data: Uint8ClampedArray; w: number
   ctx.fillRect(0, 0, w, h);
   ctx.drawImage(img, 0, 0, w, h);
   return { data: ctx.getImageData(0, 0, w, h).data, w, h };
-}
-
-function fill(input: HTMLInputElement, value: string): void {
-  // Use the native setter so frameworks (React/Vue) see the change.
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
-  setter ? setter.call(input, value) : (input.value = value);
-  input.dispatchEvent(new Event("input", { bubbles: true }));
-  input.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
 async function solve(img: HTMLImageElement): Promise<void> {
@@ -115,8 +102,8 @@ async function solve(img: HTMLImageElement): Promise<void> {
     // The captcha may have been refreshed while we were waiting.
     if ((img.currentSrc || img.src) !== src) return;
     solvedSrc = src;
-    fill(input, res.text);
-    console.info(TAG, "已填入", res.text);
+    const how = await fillText(input, res.text);
+    console.info(TAG, "已填入", res.text, how);
   } catch (e) {
     console.error(TAG, "辨識失敗", e);
   } finally {

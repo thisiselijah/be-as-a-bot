@@ -13,6 +13,7 @@
     "512": "icons/icon-512.png"
   },
   "permissions": [
+    "debugger",
     "offscreen",
     "storage"
   ],
