@@ -34,15 +34,48 @@ async function sendKeys(el: HTMLElement, action: Action): Promise<boolean> {
   }
 }
 
-/** Replace the text of an <input> by typing it. */
-export function fillText(input: HTMLInputElement, text: string): Promise<FillMethod> {
+/**
+ * Replace the text of an <input> by typing it: all at once, or with `perChar`
+ * one key per message with a pause between keys (the typePerChar setting).
+ */
+export function fillText(input: HTMLInputElement, text: string, perChar = false): Promise<FillMethod> {
   return serial(async () => {
     input.focus();
     input.select(); // typing replaces whatever is there
-    const typed = await sendKeys(input, { action: "type", text });
+    const typed = perChar
+      ? await typeEachChar(input, text)
+      : await sendKeys(input, { action: "type", text });
     if (typed && input.value === text) return "trusted";
     return synthetic.fillText(input, text);
   });
+}
+
+/** Type `text` one key per message, pausing between keys. True if all were delivered. */
+async function typeEachChar(input: HTMLInputElement, text: string): Promise<boolean> {
+  const chars = Array.from(text);
+  for (let i = 0; i < chars.length; i++) {
+    const ok = await sendKeys(input, { action: "type", text: chars[i] });
+    if (!ok) return false;
+
+    if (i < chars.length - 1) {
+      const u1 = Math.max(Number.EPSILON, Math.random());
+      const u2 = Math.random();
+      const z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+      let delay = 75 + z0 * 25;
+
+      if (/[a-zA-Z]/.test(chars[i]) !== /[a-zA-Z]/.test(chars[i + 1])) {
+        delay += 40 + Math.random() * 60;
+      }
+
+      if (Math.random() < 0.08) {
+        delay += 90 + Math.random() * 120;
+      }
+
+      const clampedDelay = Math.round(Math.min(350, Math.max(30, delay)));
+      await new Promise<void>((resolve) => setTimeout(resolve, clampedDelay));
+    }
+  }
+  return true;
 }
 
 /** Check a checkbox by pressing Space on it. */

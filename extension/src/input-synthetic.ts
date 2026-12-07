@@ -6,7 +6,8 @@
 export type FillMethod = "trusted" | "synthetic";
 
 /** Replace the text of an <input> and fire input / change. */
-export async function fillText(input: HTMLInputElement, text: string): Promise<FillMethod> {
+// `_perChar` is accepted to match ./input; script events set the whole value at once.
+export async function fillText(input: HTMLInputElement, text: string, _perChar = false): Promise<FillMethod> {
   // Use the native setter so frameworks (React/Vue) see the change.
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
   setter ? setter.call(input, text) : (input.value = text);

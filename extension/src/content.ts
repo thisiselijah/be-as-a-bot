@@ -56,7 +56,7 @@ function checkVerifyCode(): void {
   if (!(input instanceof HTMLInputElement) || verified.has(input)) return;
   verified.add(input);
   if (input.value || input.disabled || input.readOnly) return; // don't overwrite what's there
-  void fillText(input, code).then((how) => console.info(TAG, "已填入驗證碼", VERIFY_SELECTOR, how));
+  void fillText(input, code, config?.typePerChar).then((how) => console.info(TAG, "已填入驗證碼", VERIFY_SELECTOR, how));
 }
 
 let solvedSrc: string | null = null; // src of the captcha we already filled
@@ -104,11 +104,11 @@ async function solve(img: HTMLImageElement): Promise<void> {
     if ((img.currentSrc || img.src) !== src) return;
     solvedSrc = src;
     // The answer is ready before the settings only if the app is slow to reply.
-    const { captchaMode } = config ?? (await configReady);
+    const { captchaMode, typePerChar } = config ?? (await configReady);
     if (captchaMode === "copy") {
       if (await copyCaptcha(res.text, input)) console.info(TAG, "已複製", res.text);
     } else {
-      const how = await fillText(input, res.text);
+      const how = await fillText(input, res.text, typePerChar);
       console.info(TAG, "已填入", res.text, how);
     }
   } catch (e) {

@@ -9,9 +9,11 @@ export interface Config {
    * the Safari app offers "copy"; Chrome fills with trusted key events anyway.
    */
   captchaMode: "fill" | "copy";
+  /** Chrome: type text fields one key at a time with pauses, instead of all at once. */
+  typePerChar: boolean;
 }
 
-export const DEFAULT_CONFIG: Config = { ticketNumber: 1, verifyCode: "", captchaMode: "fill" };
+export const DEFAULT_CONFIG: Config = { ticketNumber: 1, verifyCode: "", captchaMode: "fill", typePerChar: false };
 
 export async function loadConfig(): Promise<Config> {
   const stored = await chrome.storage.sync.get({ ...DEFAULT_CONFIG });
