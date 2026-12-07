@@ -2,7 +2,22 @@ import { preprocess } from "./preprocess";
 
 const IMG_SELECTOR = "#TicketForm_verifyCode-image";
 const INPUT_SELECTOR = "#TicketForm_verifyCode";
+const AGREE_SELECTOR = "#TicketForm_agree";
 const TAG = "[captcha-solver]";
+
+// Checkboxes we already handled; if the user unchecks one, leave it unchecked.
+const agreed = new WeakSet<HTMLInputElement>();
+
+function checkAgree(): void {
+  const box = document.querySelector<HTMLInputElement>(AGREE_SELECTOR);
+  if (!(box instanceof HTMLInputElement) || agreed.has(box)) return;
+  agreed.add(box);
+  // click() toggles it and fires the same input/change/click events as a real click.
+  if (!box.checked && !box.disabled) {
+    box.click();
+    console.info(TAG, "已勾選", AGREE_SELECTOR);
+  }
+}
 
 let solvedSrc: string | null = null; // src of the captcha we already filled
 let pending = false;
@@ -70,6 +85,7 @@ async function solve(img: HTMLImageElement): Promise<void> {
 let warmedUp = false;
 
 function check(): void {
+  checkAgree();
   const img = document.querySelector<HTMLImageElement>(IMG_SELECTOR);
   if (!warmedUp && (img || document.querySelector(INPUT_SELECTOR))) {
     // Load the model while the captcha image is still downloading.
