@@ -1,10 +1,18 @@
-// Reproduces the training pipeline in scripts/train_model.py:
-//   PIL RGB -> cv2 gray -> adaptiveThreshold(GAUSSIAN, BINARY_INV, 11, 2)
-//   -> medianBlur(3) -> PIL resize((160, 64)) (bicubic) -> /255
+// Reproduces scripts/captcha_preprocess.py, in the mode the model was trained
+// with (models/meta.json "preprocess"; missing = "binary" for older models):
+//   gray:   PIL RGB -> cv2 gray -> PIL resize((160, 64)) (bicubic) -> /255
+//   binary: PIL RGB -> cv2 gray -> adaptiveThreshold(GAUSSIAN, BINARY_INV, 11, 2)
+//           -> medianBlur(3) -> PIL resize((160, 64)) (bicubic) -> /255
 // Output: Float32Array of length 64 * 160, layout (1, 1, 64, 160).
+import meta from "../../models/meta.json";
 
 export const IMG_W = 160;
 export const IMG_H = 64;
+
+export type PreprocessMode = "gray" | "binary";
+/** Fixed at build time from the bundled model's meta.json. */
+export const PREPROCESS_MODE: PreprocessMode =
+  ((meta as { preprocess?: PreprocessMode }).preprocess) ?? "binary";
 
 const clampU8 = (v: number): number => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
 
@@ -158,11 +166,16 @@ function resizeBicubic(src: Uint8Array, w: number, h: number, outW: number, outH
   return needV ? resampleV(hz, outW, h, outH) : hz;
 }
 
-export function preprocess(rgba: Uint8ClampedArray, w: number, h: number): Float32Array {
-  const gray = toGray(rgba, w, h);
-  const binary = adaptiveThresholdInv(gray, w, h);
-  const denoised = medianBlur3(binary, w, h);
-  const resized = resizeBicubic(denoised, w, h, IMG_W, IMG_H);
+export function preprocess(
+  rgba: Uint8ClampedArray,
+  w: number,
+  h: number,
+  mode: PreprocessMode = PREPROCESS_MODE,
+): Float32Array {
+  let img = toGray(rgba, w, h);
+  if (mode === "binary") img = medianBlur3(adaptiveThresholdInv(img, w, h), w, h);
+  else if (mode !== "gray") throw new Error(`unknown preprocess mode: ${mode}`);
+  const resized = resizeBicubic(img, w, h, IMG_W, IMG_H);
   const out = new Float32Array(IMG_W * IMG_H);
   for (let i = 0; i < out.length; i++) out[i] = resized[i] / 255;
   return out;
