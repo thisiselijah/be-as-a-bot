@@ -1,4 +1,4 @@
-# captcha-solver and auto selector for tixcraft
+# be-as-a-bot
 
 ## Installation
 
