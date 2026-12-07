@@ -1,3 +1,13 @@
 .DS_Store
 __pycache__/
 .venv/
+
+# local dataset (copy of the labeled captchas) and training outputs
+data/
+runs/
+
+# training byproducts when --out-dir is models/ (the extension only needs the ONNX files)
+models/*.safetensors
+models/history.json
+models/training_curves.png
+models/gamma_hist.png

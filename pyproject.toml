@@ -1,0 +1,28 @@
+[project]
+name = "captcha-solver-tixcraft"
+version = "0.1.0"
+description = "Captcha recognition model (training, pruning, export) for the tix extension"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "onnx",
+    "onnxruntime",
+    "onnxscript",
+    "opencv-python",
+    "pillow",
+    "safetensors",
+    "torch",
+    "torchvision",
+    "tqdm",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false  # scripts only, nothing to build or install
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
