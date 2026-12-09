@@ -1,3 +1,7 @@
+<center>
+  <img src="logo.png" style="width: 128px; height:auto; border-radius: 16px;"/>
+</center>
+
 # be-as-a-bot
 
 ## Installation
