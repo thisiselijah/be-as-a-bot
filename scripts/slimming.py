@@ -1,4 +1,4 @@
-"""Network Slimming (Liu et al., ICCV 2017) for ResNet18CRNN.
+"""Network Slimming (Liu et al., ICCV 2017) for ResNet18Transformer.
 
 BatchNorm scale factors (gamma) act as channel importance:
 
@@ -16,7 +16,7 @@ BatchNorm scale factors (gamma) act as channel importance:
    and survives while lam < 1; a channel it doesn't need drifts to 0.
 2. Prune: `prune(model, ratio)` ranks every prunable channel by |gamma| across
    the whole network, removes the lowest `ratio` of them (keeping at least
-   `min_keep` per layer) and returns a genuinely smaller ResNet18CRNN.
+   `min_keep` per layer) and returns a genuinely smaller ResNet18Transformer.
 3. Recalibrate BatchNorm: `recalibrate_bn(small, loader, device)`. Removing
    channels changes what conv2 outputs, so bn2's running mean / var no longer
    fit; re-estimating them on training images (no gradient) recovers most of the
@@ -32,21 +32,21 @@ from dataclasses import dataclass
 
 import torch
 
-from captcha_model import ResNet18CRNN
+from captcha_model import ResNet18Transformer
 
 
-def bn_l1_penalty(model: ResNet18CRNN) -> torch.Tensor:
+def bn_l1_penalty(model: ResNet18Transformer) -> torch.Tensor:
     """sum(|gamma|) over the prunable BNs (for logging)."""
     return sum(bn.weight.abs().sum() for _, bn in model.prunable_bns())
 
 
-def prunable_gammas(model: ResNet18CRNN) -> list:
+def prunable_gammas(model: ResNet18Transformer) -> list:
     """The gamma parameters prox_l1_ acts on (own optimizer group during sparsity training)."""
     return [bn.weight for _, bn in model.prunable_bns()]
 
 
 @torch.no_grad()
-def prox_l1_(model: ResNet18CRNN, shrink: float) -> None:
+def prox_l1_(model: ResNet18Transformer, shrink: float) -> None:
     """Soft-threshold: gamma <- sign(gamma) * max(|gamma| - shrink, 0) on the prunable BNs."""
     if shrink <= 0:
         return
@@ -66,7 +66,7 @@ class PrunePlan:
 
 
 @torch.no_grad()
-def plan_pruning(model: ResNet18CRNN, ratio: float, min_keep: float = 0.1, round_to: int = 1) -> PrunePlan:
+def plan_pruning(model: ResNet18Transformer, ratio: float, min_keep: float = 0.1, round_to: int = 1) -> PrunePlan:
     """Pick channels to keep.
 
     ratio:    fraction of all prunable channels to remove, ranked globally by |gamma|.
@@ -105,7 +105,7 @@ def plan_pruning(model: ResNet18CRNN, ratio: float, min_keep: float = 0.1, round
 
 
 @torch.no_grad()
-def apply_plan(model: ResNet18CRNN, plan: PrunePlan, compensate: bool = True) -> ResNet18CRNN:
+def apply_plan(model: ResNet18Transformer, plan: PrunePlan, compensate: bool = True) -> ResNet18Transformer:
     """Build the smaller model and copy weights into it.
 
     compensate: a removed channel with gamma ~ 0 still outputs relu(beta), a
@@ -115,7 +115,7 @@ def apply_plan(model: ResNet18CRNN, plan: PrunePlan, compensate: bool = True) ->
     """
     cfg = model.config()
     cfg["block_widths"] = plan.widths
-    small = ResNet18CRNN.from_config(cfg).to(next(model.parameters()).device)
+    small = ResNet18Transformer.from_config(cfg).to(next(model.parameters()).device)
 
     state = {k: v.clone() for k, v in model.state_dict().items()}
     for i, (blk, keep) in enumerate(zip(model.blocks(), plan.keep)):
@@ -136,7 +136,7 @@ def apply_plan(model: ResNet18CRNN, plan: PrunePlan, compensate: bool = True) ->
     return small.eval()
 
 
-def prune(model: ResNet18CRNN, ratio: float, min_keep: float = 0.1, round_to: int = 1,
+def prune(model: ResNet18Transformer, ratio: float, min_keep: float = 0.1, round_to: int = 1,
           compensate: bool = True) -> tuple:
     """plan_pruning + apply_plan. Returns (smaller model, plan)."""
     plan = plan_pruning(model, ratio, min_keep, round_to)
@@ -172,7 +172,7 @@ def count_params(model: torch.nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
 
 
-def summary(before: ResNet18CRNN, after: ResNet18CRNN, plan: PrunePlan) -> str:
+def summary(before: ResNet18Transformer, after: ResNet18Transformer, plan: PrunePlan) -> str:
     lines = [f"global |gamma| threshold: {plan.threshold:.4g}"]
     for name, b, a in zip(plan.names, before.block_widths, after.block_widths):
         lines.append(f"  {name:12s} {b:4d} -> {a:4d}")

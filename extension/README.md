@@ -45,11 +45,11 @@ Safari 版沒有 options 頁面，**設定直接在 TixExtension App 裡調整**
 - 擴充功能的 background 透過 `sendNativeMessage` 向 `SafariWebExtensionHandler.swift` 讀取設定（`src/config-safari.ts` 在建置時會取代 `src/config.ts`）。
 - 在 App 改完設定後，回到 Safari 重新整理頁面就會生效。
 
-Safari 版使用 int8 量化的模型 `models/captcha_model.int8.onnx`（2.0 MB，fp32 模型是 7.3 MB），以符合 iOS 對擴充功能的記憶體限制。Chrome 版使用 fp32 模型。目前的模型是剪枝 70% 的 ResNet-18 + Transformer，見 [`scripts/README.md`](../scripts/README.md) 的「剪枝實驗」。
+Safari 版使用 int8 量化的模型 `models/captcha_model.int8.onnx`（0.8 MB，fp32 模型是 2.9 MB），以符合 iOS 對擴充功能的記憶體限制。Chrome 版使用 fp32 模型。目前的模型是 ResNet-18（剪枝 80%）+ 1 層 Transformer（秩 64），見 [`scripts/README.md`](../scripts/README.md) 的「單層 + 低秩 + 剪枝實驗」。
 
 ```sh
 uv run scripts/quantize_model.py   # 從原始模型產生 int8 版本（原始檔不會被修改）
-# 也可以順便在 test set 上比較兩個模型的準確率：uv run scripts/quantize_model.py --eval data/labeled
+# 也可以順便在 test set 上比較兩個模型的準確率：uv run scripts/quantize_model.py --eval
 npm run build:safari               # 輸出到 extension/dist-safari
 ```
 

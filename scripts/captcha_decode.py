@@ -3,7 +3,7 @@
 models/meta.json says how to read the (B, T, C) logits:
 
   "decoder": "fixed"  T = 4, one letter per position (the original CRNN).
-  "decoder": "ctc"    T time steps, class 0 = CTC blank (ResNet18CRNN).
+  "decoder": "ctc"    T time steps, class 0 = CTC blank (ResNet18Transformer).
   "label_length": 4   ctc only: every answer has exactly this many letters, so
                       decode the most likely path that spells exactly that many
                       (fixes merged double letters like CEMM -> CEM). Missing =

@@ -34,35 +34,52 @@
  "decoder": "ctc",
  "label_length": 4,
  "model": {
-  "arch": "resnet18_crnn",
+  "arch": "resnet18_transformer",
   "num_classes": 27,
   "block_widths": [
-   37,
-   33,
-   48,
-   30,
-   72,
-   49
+   19,
+   18,
+   45,
+   31,
+   57,
+   13
   ],
-  "layers": 2,
+  "layers": 1,
   "heads": 4,
   "ff_dim": 512,
-  "dropout": 0.1
+  "dropout": 0.1,
+  "rank": 64
  },
- "best_val_acc": 0.988391376451078,
- "best_epoch": 15,
- "test_acc": 0.9915824915824916,
- "test_char_acc": 0.997895622895623,
- "split_seed": 42,
- "params": 1832693,
+ "best_val_acc": 0.9981981981981982,
+ "best_epoch": 25,
+ "test_acc": 0.990990990990991,
+ "test_char_acc": 0.9977477477477478,
+ "manifest_sha256": "37ba2e39a9ca0b27abc94f4d2e4819ff54f89ae311eeedf8119c4ea9848e488d",
+ "params": 719113,
  "prune": {
-  "ratio": 0.7,
+  "ratio": 0.8,
+  "threshold": 0.010919565334916115,
   "sparsity": 0.3,
-  "threshold": 0.0,
-  "dense_val_acc": 0.9684908789386402,
-  "val_acc_after_prune": 0.9601990049751243,
-  "val_acc_after_recalibration": 0.9767827529021559,
-  "dense_params": 3854555,
-  "params": 1832693
+  "sparse_epoch": 40,
+  "dense_val_acc": 0.9837837837837838,
+  "val_acc_after_prune": 0.09009009009009009,
+  "val_acc_after_recalibration": 0.8198198198198198,
+  "dense_params": 3327451,
+  "params": 1046793
+ },
+ "lowrank": {
+  "rank": 64,
+  "factorized": [
+   "encoder.0.qkv",
+   "encoder.0.proj",
+   "encoder.0.ff.0",
+   "encoder.0.ff.3"
+  ],
+  "params_before": 1046793,
+  "params": 719113,
+  "val_acc_before": 0.8198198198198198,
+  "val_acc_after_svd": 0.8072072072072072,
+  "val_loss_before": 0.36364860545407546,
+  "val_loss_after_svd": 0.38704034814963467
  }
 }

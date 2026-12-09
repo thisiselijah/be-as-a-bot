@@ -20,7 +20,7 @@ import torch
 from torch.utils.flop_counter import FlopCounterMode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from captcha_model import CRNN, ResNet18CRNN  # noqa: E402
+from captcha_model import CRNN, ResNet18Transformer  # noqa: E402
 from captcha_preprocess import IMG_H, IMG_W  # noqa: E402
 
 FILES = ("captcha_model.onnx", "captcha_model.int8.onnx", "captcha_model.safetensors")
@@ -28,8 +28,8 @@ FILES = ("captcha_model.onnx", "captcha_model.int8.onnx", "captcha_model.safeten
 
 def build(meta: dict) -> torch.nn.Module:
     cfg = meta.get("model", {"arch": "crnn"})  # meta.json of the original CRNN has no "model"
-    if cfg["arch"] == ResNet18CRNN.arch:
-        return ResNet18CRNN.from_config(cfg)
+    if ResNet18Transformer.accepts(cfg["arch"]):
+        return ResNet18Transformer.from_config(cfg)
     if cfg["arch"] == "crnn":
         return CRNN(num_classes=meta["num_classes"], img_h=meta["img_h"])
     raise SystemExit(f"unknown arch {cfg['arch']!r}")

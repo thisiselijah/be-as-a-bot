@@ -3,14 +3,17 @@ and optionally compare both models on a labeled dataset.
 
 Usage:
   uv run scripts/quantize_model.py                                  # quantize models/
-  uv run scripts/quantize_model.py --eval data/labeled              # + accuracy on the test set
-  uv run scripts/quantize_model.py --model-dir runs/exp1 --eval data/labeled
-  uv run scripts/quantize_model.py --eval data/labeled --split val  # val set / all images
+  uv run scripts/quantize_model.py --eval                           # + accuracy on the test set
+  uv run scripts/quantize_model.py --model-dir runs/exp1 --eval
+  uv run scripts/quantize_model.py --eval --split val               # val set / all images
+  uv run scripts/quantize_model.py --eval other/manifest.jsonl      # another dataset
 
---split test (default) keeps the images listed as test_files in <model-dir>/split.json:
+--eval reads labels and splits from the manifest (default data/manifest.jsonl,
+see captcha_manifest.py), so corrected labels count. --split test (default):
 never trained on and never used to pick an epoch, so that is the accuracy to
 compare between runs. val was used for early stopping; all includes training images.
-Dataset files are named like training data: <label>_<anything>.png
+If <model-dir>/split.json says the model was trained on other splits than the
+manifest has now, a warning says so: its test images may have been trained on.
 """
 import argparse
 import json
@@ -23,6 +26,7 @@ from onnxruntime.quantization import QuantType, quantize_dynamic
 from PIL import Image
 
 from captcha_decode import decode, decoder_from_meta, greedy_decode, label_length_from_meta
+from captcha_manifest import DEFAULT_MANIFEST, load_samples
 from captcha_preprocess import mode_from_meta, to_model_input
 
 DEFAULT_MODEL_DIR = Path(__file__).resolve().parent.parent / "models"
@@ -50,23 +54,23 @@ def preprocess(path: Path, mode: str) -> np.ndarray:
 SPLITS = ("test", "val", "all")
 
 
-def evaluate(model_dir: Path, data_dir: Path, split: str, models: tuple) -> None:
+def evaluate(model_dir: Path, manifest: Path, split: str, models: tuple) -> None:
     meta = json.loads((model_dir / "meta.json").read_text())
     mode, decoder, length = mode_from_meta(meta), decoder_from_meta(meta), label_length_from_meta(meta)
-    files = sorted(list(data_dir.glob("*.png")) + list(data_dir.glob("*.jpg")))
+    samples, _ = load_samples(manifest)
     if split != "all":
+        samples = [s for s in samples if s.split == split]
         split_file = model_dir / "split.json"
-        if not split_file.exists():
-            raise SystemExit(f"{split_file} not found: the model was trained before the train/val/test "
-                             f"split; retrain it, or use --split all")
-        wanted = set(json.loads(split_file.read_text())[f"{split}_files"])
-        files = [f for f in files if f.name in wanted]
-        if len(files) != len(wanted):
-            print(f"warning: {len(wanted) - len(files)} {split} images not found in {data_dir}")
+        trained = json.loads(split_file.read_text()) if split_file.exists() else {}
+        if set(trained.get(f"{split}_files", [])) != {s.path.name for s in samples}:
+            print(f"warning: the manifest's {split} images differ from those the model was trained with "
+                  f"({split_file}): it may have trained on some of them")
+    if not samples:
+        raise SystemExit(f"no {split} images in {manifest}")
+    files, labels = [s.path for s in samples], [s.label for s in samples]
     which = f"{split} set" if split != "all" else "all, includes training images"
     print(f"preprocess: {mode}, decoder: {decoder}{f' (exactly {length} letters)' if length else ''},"
           f" images: {len(files)} ({which})")
-    labels = [f.name.split("_")[0].upper() for f in files]
     batch = np.concatenate([preprocess(f, mode) for f in files])
 
     preds = {}
@@ -90,9 +94,10 @@ def evaluate(model_dir: Path, data_dir: Path, split: str, models: tuple) -> None
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-dir", type=Path, default=DEFAULT_MODEL_DIR)
-    ap.add_argument("--eval", type=Path, metavar="DATASET_DIR")
+    ap.add_argument("--eval", type=Path, metavar="MANIFEST", nargs="?", const=DEFAULT_MANIFEST,
+                    help=f"also measure accuracy on a dataset (default {DEFAULT_MANIFEST})")
     ap.add_argument("--split", choices=SPLITS, default="test",
-                    help="with --eval: images of <model-dir>/split.json to use (default: test)")
+                    help="with --eval: which images of the manifest (default: test)")
     args = ap.parse_args()
     src, dst = args.model_dir / "captcha_model.onnx", args.model_dir / "captcha_model.int8.onnx"
     quantize(src, dst)

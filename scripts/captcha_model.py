@@ -1,9 +1,10 @@
 """Captcha recognition models.
 
-CRNN          the original model: CNN + one linear head per position (4 letters).
-ResNet18CRNN  ImageNet-pretrained ResNet-18 (truncated) + Transformer encoder + CTC.
-              The backbone's block widths can be pruned with Network Slimming
-              (slimming.py).
+CRNN                 the original model: CNN + one linear head per position (4 letters).
+ResNet18Transformer  ImageNet-pretrained ResNet-18 (truncated) + Transformer encoder + CTC.
+                     The backbone's block widths can be pruned with Network Slimming
+                     (slimming.py); the encoder's Linear layers can be factorized to a
+                     lower rank (`rank`, low_rank_copy).
 """
 import math
 
@@ -121,6 +122,27 @@ class BasicBlock(nn.Module):
         return self.relu(out + identity)
 
 
+class LowRankLinear(nn.Module):
+    """y = b(a(x)): a Linear in -> out factorized through `rank` (a: in -> rank, no bias;
+    b: rank -> out). Exports as two MatMuls."""
+
+    def __init__(self, in_features, out_features, rank, bias=True):
+        super().__init__()
+        self.in_features, self.out_features, self.rank = in_features, out_features, rank
+        self.a = nn.Linear(in_features, rank, bias=False)
+        self.b = nn.Linear(rank, out_features, bias=bias)
+
+    def forward(self, x):
+        return self.b(self.a(x))
+
+
+def make_linear(in_features, out_features, rank=None):
+    """nn.Linear, or LowRankLinear where rank `rank` takes fewer parameters (rank * (in + out) < in * out)."""
+    if rank and rank * (in_features + out_features) < in_features * out_features:
+        return LowRankLinear(in_features, out_features, rank)
+    return nn.Linear(in_features, out_features)
+
+
 class TransformerLayer(nn.Module):
     """Pre-LN Transformer encoder layer: x + MHSA(LN(x)), then x + FFN(LN(x)).
 
@@ -129,17 +151,18 @@ class TransformerLayer(nn.Module):
     that onnxruntime-web runs and int8-quantizes without special kernels.
     """
 
-    def __init__(self, dim, heads, ff_dim, dropout):
+    def __init__(self, dim, heads, ff_dim, dropout, rank=None):
         super().__init__()
         if dim % heads:
             raise ValueError(f"dim {dim} is not divisible by heads {heads}")
         self.heads = heads
         self.scale = 1 / math.sqrt(dim // heads)
         self.norm1 = nn.LayerNorm(dim)
-        self.qkv = nn.Linear(dim, 3 * dim)
-        self.proj = nn.Linear(dim, dim)
+        self.qkv = make_linear(dim, 3 * dim, rank)
+        self.proj = make_linear(dim, dim, rank)
         self.norm2 = nn.LayerNorm(dim)
-        self.ff = nn.Sequential(nn.Linear(dim, ff_dim), nn.GELU(), nn.Dropout(dropout), nn.Linear(ff_dim, dim))
+        self.ff = nn.Sequential(make_linear(dim, ff_dim, rank), nn.GELU(), nn.Dropout(dropout),
+                                make_linear(ff_dim, dim, rank))
         self.attn_drop = nn.Dropout(dropout)
         self.drop = nn.Dropout(dropout)
 
@@ -156,16 +179,23 @@ class TransformerLayer(nn.Module):
 MAX_SEQ_LEN = 64  # learned positions; 160 px wide input -> 20 steps
 
 
-class ResNet18CRNN(nn.Module):
+class ResNet18Transformer(nn.Module):
     """Backbone (B, 256, 4, 20) -> mean over height -> 20 steps -> encoder -> (B, 20, classes).
 
     Encoder: learned position embedding + `layers` pre-LN Transformer layers
-    (self-attention over the 20 steps) + LayerNorm + Linear.
+    (self-attention over the 20 steps) + LayerNorm + Linear. rank: the encoder
+    layers' Linears (qkv, proj, both FFN layers) are LowRankLinear of that rank
+    wherever that takes fewer parameters; None = all full.
     """
-    arch = "resnet18_crnn"
+    arch = "resnet18_transformer"
+    legacy_archs = ("resnet18_crnn",)  # the class's old name; still in older meta.json files
+
+    @classmethod
+    def accepts(cls, arch) -> bool:
+        return arch == cls.arch or arch in cls.legacy_archs
 
     def __init__(self, num_classes, block_widths=DEFAULT_BLOCK_WIDTHS,
-                 layers=2, heads=4, ff_dim=512, dropout=0.1):
+                 layers=2, heads=4, ff_dim=512, dropout=0.1, rank=None):
         super().__init__()
         block_widths = tuple(int(w) for w in block_widths)
         n_blocks = len(RESNET18_STAGES) * BLOCKS_PER_STAGE
@@ -174,6 +204,9 @@ class ResNet18CRNN(nn.Module):
         self.num_classes = num_classes
         self.block_widths = block_widths
         self.layers, self.heads, self.ff_dim, self.dropout = layers, heads, ff_dim, dropout
+        if rank is not None and rank < 1:
+            raise ValueError(f"rank must be >= 1, got {rank}")
+        self.rank = rank
 
         self.register_buffer("mean", torch.tensor(GRAY_MEAN), persistent=False)
         self.register_buffer("std", torch.tensor(GRAY_STD), persistent=False)
@@ -195,19 +228,25 @@ class ResNet18CRNN(nn.Module):
         self.pos = nn.Parameter(torch.zeros(1, MAX_SEQ_LEN, in_ch))
         nn.init.trunc_normal_(self.pos, std=0.02)
         self.seq_drop = nn.Dropout(dropout)
-        self.encoder = nn.ModuleList(TransformerLayer(in_ch, heads, ff_dim, dropout) for _ in range(layers))
+        self.encoder = nn.ModuleList(TransformerLayer(in_ch, heads, ff_dim, dropout, rank) for _ in range(layers))
         self.norm = nn.LayerNorm(in_ch)
         self.fc = nn.Linear(in_ch, num_classes)
 
-    def forward(self, x):                       # (B, 1, 64, 160) in [0, 1]
+    def forward(self, x, intermediate=False):   # (B, 1, 64, 160) in [0, 1]
+        """(B, 20, num_classes) logits. intermediate=True: a list of them, one per encoder
+        layer (the last = the normal output), each read out through the same norm + fc:
+        what the model would answer if it stopped after that layer (intermediate CTC)."""
         x = (x - self.mean) / self.std
         x = self.maxpool(self.relu(self.bn1(self.conv1(x))))
         x = self.layer3(self.layer2(self.layer1(x)))   # (B, 256, 4, 20)
         x = x.mean(dim=2).permute(0, 2, 1)             # (B, 20, 256)
         x = self.seq_drop(x + self.pos[:, :x.size(1)])
+        exits = []
         for layer in self.encoder:
             x = layer(x)                               # (B, 20, 256)
-        return self.fc(self.norm(x))                              # (B, 20, num_classes)
+            if intermediate:
+                exits.append(self.fc(self.norm(x)))
+        return exits if intermediate else self.fc(self.norm(x))   # (B, 20, num_classes)
 
     # --- pruning support -------------------------------------------------
 
@@ -221,19 +260,22 @@ class ResNet18CRNN(nn.Module):
                 for i in range(1, len(RESNET18_STAGES) + 1) for b in range(BLOCKS_PER_STAGE)]
 
     def config(self) -> dict:
-        """Everything needed to rebuild this (possibly pruned) model; goes into meta.json."""
-        return {"arch": self.arch, "num_classes": self.num_classes, "block_widths": list(self.block_widths),
-                "layers": self.layers, "heads": self.heads, "ff_dim": self.ff_dim, "dropout": self.dropout}
+        """Everything needed to rebuild this (possibly pruned / factorized) model; goes into meta.json."""
+        cfg = {"arch": self.arch, "num_classes": self.num_classes, "block_widths": list(self.block_widths),
+               "layers": self.layers, "heads": self.heads, "ff_dim": self.ff_dim, "dropout": self.dropout}
+        if self.rank is not None:  # absent = full rank, as in meta.json files from before `rank`
+            cfg["rank"] = self.rank
+        return cfg
 
     @classmethod
-    def from_config(cls, cfg: dict) -> "ResNet18CRNN":
-        if cfg.get("arch") != cls.arch:
+    def from_config(cls, cfg: dict) -> "ResNet18Transformer":
+        if not cls.accepts(cfg.get("arch")):
             raise ValueError(f"not a {cls.arch} config: {cfg.get('arch')!r}")
         return cls(cfg["num_classes"], cfg["block_widths"], layers=cfg["layers"],
-                   heads=cfg["heads"], ff_dim=cfg["ff_dim"], dropout=cfg["dropout"])
+                   heads=cfg["heads"], ff_dim=cfg["ff_dim"], dropout=cfg["dropout"], rank=cfg.get("rank"))
 
 
-def load_imagenet_weights(model: ResNet18CRNN) -> None:
+def load_imagenet_weights(model: ResNet18Transformer) -> None:
     """Initialise conv1..layer3 from torchvision's ImageNet ResNet-18.
 
     conv1's RGB filters are summed into one gray filter. Only valid before
@@ -250,3 +292,50 @@ def load_imagenet_weights(model: ResNet18CRNN) -> None:
     missing, unexpected = model.load_state_dict(state, strict=False)
     if unexpected or any(k.startswith(keep) for k in missing):
         raise RuntimeError(f"ImageNet weights don't fit: missing={missing}, unexpected={unexpected}")
+
+
+def _full_weight(module) -> tuple:
+    """(weight (out, in), bias) of an nn.Linear or the product of a LowRankLinear."""
+    if isinstance(module, LowRankLinear):
+        return module.b.weight @ module.a.weight, module.b.bias
+    return module.weight, module.bias
+
+
+@torch.no_grad()
+def low_rank_copy(model: ResNet18Transformer, rank) -> ResNet18Transformer:
+    """A copy of `model` whose encoder Linears have rank `rank` (None: full again).
+
+    Each factorized W (out x in) = U S V^T gets a = sqrt(S_r) V_r^T and b = U_r sqrt(S_r):
+    the best rank-r approximation (truncated SVD). Everything else is copied as is.
+    """
+    cfg = model.config()
+    cfg.pop("rank", None)
+    if rank is not None:
+        cfg["rank"] = rank
+    device = next(model.parameters()).device
+    new = ResNet18Transformer.from_config(cfg).to(device)
+    src_state, new_state = model.state_dict(), new.state_dict()
+    copied = {k: v for k, v in src_state.items() if k in new_state and v.shape == new_state[k].shape}
+    src_modules = dict(model.named_modules())
+    filled = set(copied)
+    for name, mod in new.named_modules():
+        if not isinstance(mod, (nn.Linear, LowRankLinear)) or not name.startswith("encoder."):
+            continue
+        if name.endswith((".a", ".b")) and isinstance(new.get_submodule(name.rsplit(".", 1)[0]), LowRankLinear):
+            continue
+        weight, bias = _full_weight(src_modules[name])
+        if isinstance(mod, LowRankLinear):
+            u, s, vh = torch.linalg.svd(weight.float(), full_matrices=False)
+            r = mod.rank
+            copied[f"{name}.a.weight"] = (s[:r].sqrt()[:, None] * vh[:r]).to(weight.dtype)
+            copied[f"{name}.b.weight"] = (u[:, :r] * s[:r].sqrt()).to(weight.dtype)
+            copied[f"{name}.b.bias"] = bias.clone()
+            filled |= {f"{name}.a.weight", f"{name}.b.weight", f"{name}.b.bias"}
+        else:
+            copied[f"{name}.weight"], copied[f"{name}.bias"] = weight.clone(), bias.clone()
+            filled |= {f"{name}.weight", f"{name}.bias"}
+    missing = set(new_state) - filled
+    if missing:
+        raise RuntimeError(f"low_rank_copy: nothing to copy into {sorted(missing)}")
+    new.load_state_dict(copied)
+    return new.eval()

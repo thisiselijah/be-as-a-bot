@@ -1,11 +1,10 @@
 """Captcha images -> training tensors: augmentation and Dataset.
 
-Preprocessing itself lives in captcha_preprocess.py (shared with inference).
+Preprocessing itself lives in captcha_preprocess.py (shared with inference);
+the list of images, labels and splits in captcha_manifest.py.
 """
-import hashlib
 import logging
 import random
-from pathlib import Path
 
 import cv2
 import numpy as np
@@ -18,65 +17,6 @@ from captcha_preprocess import IMG_H, IMG_W, to_model_input
 logger = logging.getLogger(__name__)
 
 AUGMENT_PROB = 0.8
-
-SPLIT_SEED = 42                 # fixed: every run gets the same split
-SPLIT_FRACTIONS = (0.70, 0.15, 0.15)  # train / val / test (approximate, see split_of)
-
-
-def sample_id(path: Path) -> str:
-    """The part of the filename that never changes: abcd_7ca43fab.png -> 7ca43fab.
-
-    The label before "_" may be corrected later; the id after it stays.
-    """
-    stem = Path(path).stem
-    return stem.split("_", 1)[1] if "_" in stem else stem
-
-
-def split_of(path: Path, seed: int = SPLIT_SEED, fractions=SPLIT_FRACTIONS) -> str:
-    """'train' / 'val' / 'test' from a hash of the sample id.
-
-    Each image's split depends only on its own id, so fixing a label (renaming
-    abcd_ID.png to abce_ID.png) or adding new images never moves an image to
-    another split. The sizes are therefore only approximately the fractions.
-    """
-    digest = hashlib.sha256(f"{seed}:{sample_id(path)}".encode()).digest()
-    u = int.from_bytes(digest[:8], "big") / 2 ** 64  # uniform in [0, 1)
-    if u < fractions[2]:
-        return "test"
-    if u < fractions[2] + fractions[1]:
-        return "val"
-    return "train"
-
-
-def split_samples(data: list, seed: int = SPLIT_SEED, fractions=SPLIT_FRACTIONS) -> tuple[list, list, list]:
-    """(path, label) list -> (train, val, test), each in the input order.
-
-    val: early stopping, lr schedule, picking the best epoch.
-    test: evaluated once at the end, never used to choose anything.
-    Independent of --seed.
-    """
-    parts = {"train": [], "val": [], "test": []}
-    for item in data:
-        parts[split_of(item[0], seed, fractions)].append(item)
-    return parts["train"], parts["val"], parts["test"]
-
-
-def load_samples(data_dir: Path) -> tuple[list[tuple[Path, str]], list[str]]:
-    """List labeled images as (path, label) and the sorted character set.
-
-    The label is the filename up to the first "_", uppercased: abcd_123.png -> ABCD.
-    """
-    # Sorted: glob order depends on the filesystem, which would change the split.
-    images = sorted(list(data_dir.glob("*.png")) + list(data_dir.glob("*.jpg")))
-    data = []
-    labels_set = set()
-    for img_path in images:
-        parts = img_path.name.split("_")
-        if len(parts) >= 1:
-            label = parts[0].upper()
-            data.append((img_path, label))
-            labels_set.update(list(label))
-    return data, sorted(labels_set)
 
 
 def augment_image(img_arr: np.ndarray, mode: str = "binary") -> np.ndarray:
@@ -138,7 +78,8 @@ class CaptchaDataset(Dataset):
         return len(self.data_list)
 
     def __getitem__(self, idx):
-        path, label = self.data_list[idx]
+        sample = self.data_list[idx]
+        path, label = sample.path, sample.label
 
         try:
             img_arr = to_model_input(Image.open(path), self.mode)
