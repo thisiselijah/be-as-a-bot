@@ -93,6 +93,12 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        // MARKETING_VERSION / CURRENT_PROJECT_VERSION; release builds get them from the
+        // git tag and the CI run number (safari/build-ipa.sh).
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        webView.evaluateJavaScript("showVersion(\(jsString(version)), \(jsString(build)))")
         webView.evaluateJavaScript("loadSettings(\(ticketNumber), \(maxTicketNumber), \(settings != nil), \(jsString(verifyCode)), \(jsString(captchaMode)))")
 #if os(iOS)
         pageLoaded = true

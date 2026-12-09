@@ -6,6 +6,8 @@ const verifyCode = document.querySelector<HTMLInputElement>("#verifyCode")!;
 const typePerChar = document.querySelector<HTMLInputElement>("#typePerChar")!;
 const MAX_TICKETS = 4;
 
+document.querySelector<HTMLElement>("#version")!.textContent = chrome.runtime.getManifest().version;
+
 for (let i = 0; i <= MAX_TICKETS; i++) ticketNumber.add(new Option(String(i), String(i)));
 const status = document.querySelector<HTMLElement>("#status")!;
 

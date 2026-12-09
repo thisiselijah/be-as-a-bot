@@ -3,6 +3,7 @@
 #
 #   cd extension && npm ci && npm run build:safari   # the Xcode project embeds dist-safari/
 #   safari/build-ipa.sh [output.ipa]                 # default: safari/build/TixExtension-unsigned.ipa
+#   VERSION=0.1.2 BUILD_NUMBER=42 safari/build-ipa.sh   # override the project's version / build number
 #
 # Unsigned: iOS won't install it as is. Sideloading tools (AltStore, Sideloadly)
 # re-sign it with your Apple ID when installing.
@@ -19,6 +20,12 @@ if [ ! -f "$here/../extension/dist-safari/manifest.json" ]; then
   exit 1
 fi
 
+# App and extension must share the version (App Store / install checks): the command-line
+# settings apply to every target.
+version_args=()
+[ -n "${VERSION:-}" ] && version_args+=("MARKETING_VERSION=${VERSION#v}")  # v0.1.2 -> 0.1.2
+[ -n "${BUILD_NUMBER:-}" ] && version_args+=("CURRENT_PROJECT_VERSION=$BUILD_NUMBER")
+
 rm -rf "$build/TixExtension.xcarchive" "$build/Payload"
 mkdir -p "$build"
 xcodebuild archive \
@@ -28,6 +35,7 @@ xcodebuild archive \
   -destination "generic/platform=iOS" \
   -archivePath "$build/TixExtension.xcarchive" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+  ${version_args[@]+"${version_args[@]}"} \
   -quiet
 
 # An IPA is a zip with the .app under Payload/.

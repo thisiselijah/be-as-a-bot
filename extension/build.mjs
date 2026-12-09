@@ -1,6 +1,6 @@
 import * as esbuild from "esbuild";
 import path from "node:path";
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 
 // node build.mjs [--safari] [--watch]
 //   default:  Chrome build into dist/ (offscreen document runs the model)
@@ -18,6 +18,14 @@ cpSync("static", out, {
   filter: (src) => !safari || !/(offscreen\.html|options\.html|manifest\.json)$/.test(src),
 });
 if (safari) cpSync("static-safari", out, { recursive: true });
+
+// Version: $VERSION (CI sets it from the git tag, v0.1.2 -> 0.1.2), else package.json.
+// Written into the built manifest.json; the options page shows it (getManifest()).
+const version = (process.env.VERSION || JSON.parse(readFileSync("package.json", "utf8")).version).replace(/^v/, "");
+if (!/^\d+(\.\d+){0,3}$/.test(version)) throw new Error(`version ${version}: extensions need 1-4 dot-separated numbers`);
+const manifest = JSON.parse(readFileSync(`${out}/manifest.json`, "utf8"));
+manifest.version = version;
+writeFileSync(`${out}/manifest.json`, JSON.stringify(manifest, null, 2) + "\n");
 // Safari ships the int8 copy (about 1/4 of the fp32 size) to stay within iOS
 // extension memory limits; Chrome keeps the fp32 original. Both are served under the same
 // name so src/infer.ts doesn't care. Make the int8 copy with:

@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run zip
+        env:
+          VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: chrome
@@ -45,7 +47,13 @@ jobs:
       - run: xcodebuild -version
       - run: npm ci && npm run build:safari
         working-directory: extension
+        env:
+          VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+      # Tags (v0.1.2) set the app version; other builds keep the project's MARKETING_VERSION.
       - run: safari/build-ipa.sh "$PWD/TixExtension-unsigned.ipa"
+        env:
+          VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+          BUILD_NUMBER: ${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: ios

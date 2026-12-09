@@ -13,6 +13,11 @@ function show(platform, enabled, canOpenSettings) {
     }
 }
 
+// Called by ViewController on load: the app's CFBundleShortVersionString and CFBundleVersion.
+function showVersion(version, build) {
+    document.getElementById("version").textContent = build ? `${version} (${build})` : version;
+}
+
 // Called by ViewController if Settings couldn't be opened.
 function openSettingsFailed() {
     document.getElementById("open-error").hidden = false;

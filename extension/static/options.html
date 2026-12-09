@@ -24,6 +24,7 @@
       .hint { color: #666; font-size: 12px; margin: 6px 0 16px; }
       .actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
       #status { color: #2a7; }
+      .version { color: #999; font-size: 12px; margin: 16px 0 0; padding-top: 8px; border-top: 1px solid #e5e5e5; }
     </style>
   </head>
   <body>
@@ -40,6 +41,7 @@
         <p class="hint">文字欄位一個字一個字打，字與字之間稍作停頓；關閉則一次輸入整串（較快）</p>
         <div class="actions"><span id="status"></span><button type="submit">儲存</button></div>
       </form>
+      <p class="version">版本 <span id="version"></span></p>
     </section>
     <script type="module" src="options.js"></script>
   </body>

@@ -99,6 +99,11 @@ h2 {
     min-height: 28px;
 }
 
+.value {
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
 .status {
     color: var(--success);
     font: -apple-system-subheadline;
